@@ -64,6 +64,7 @@
         "slide_height": "fixed_height",
         "desktop_fixed_height": 320,
         "mobile_fixed_height": 460,
+        "desktop_image": "shopify://shop_images/Sbe602cc796344b678c1501a1e47dff67B.webp",
         "desktop_text_vertical_position": "center",
         "desktop_text_horizontal_position": "center",
         "mobile_text_vertical_position": "center",
