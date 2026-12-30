@@ -1,0 +1,96 @@
+{%- assign s = section.settings -%}
+{%- if s.only_product == blank or s.only_product.id == product.id -%}
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-story.css' | asset_url | stylesheet_tag }}
+<div class="mlr mlr-steps" style="--mlr-soft-2: {{ s.soft_color_2 }}; --mlr-steps: {{ section.blocks.size | at_least: 1 }};">
+  <div class="mlr__inner">
+    {%- if s.heading != blank or s.text != blank -%}
+      <div class="mlr__head mlr__head--center">
+        {%- if s.heading != blank -%}<h2 class="mlr__title">{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<p>{{ s.text | escape }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <ol class="mlr-steps__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="mlr-step" {{ block.shopify_attributes }}>
+          <span class="mlr-step__number" aria-hidden="true">{{ forloop.index }}</span>
+          <div>
+            <h3 class="mlr__title">{{ block.settings.heading | escape }}</h3>
+            {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Miloir how-to steps",
+  "tag": "section",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "product",
+      "id": "only_product",
+      "label": "Show only on this product",
+      "info": "Blank shows it on every product using this template."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How to use"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "One line"
+    },
+    {
+      "type": "color",
+      "id": "soft_color_2",
+      "label": "Background",
+      "default": "#FAF7EF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Step"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Miloir how-to steps",
+      "blocks": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

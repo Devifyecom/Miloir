@@ -1,0 +1,224 @@
+{%- assign s = section.settings -%}
+{%- if s.only_product == blank or s.only_product.id == product.id -%}
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-story.css' | asset_url | stylesheet_tag }}
+<div class="mlr mlr-benefits" style="--mlr-soft: {{ s.soft_color }}; --mlr-soft-2: {{ s.soft_color_2 }};">
+  <div class="mlr__inner">
+    {%- if s.heading != blank or s.text != blank -%}
+      <div class="mlr__head mlr__head--center">
+        {%- if s.heading != blank -%}<h2 class="mlr__title">{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<p>{{ s.text | escape }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="mlr-benefits__grid">
+      {% render 'miloir-crop', image: s.image, product: product, photo: s.photo, zoom: s.zoom, x: s.focus_x, y: s.focus_y %}
+      <div class="mlr-benefits__tiles">
+        {%- for block in section.blocks -%}
+          <div class="mlr-benefit" {{ block.shopify_attributes }}>
+            <span class="mlr-benefit__icon">{% render 'miloir-benefit-icon', name: block.settings.icon %}</span>
+            <h3 class="mlr__title">{{ block.settings.heading | escape }}</h3>
+            {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Miloir benefits",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "product",
+      "id": "only_product",
+      "label": "Show only on this product",
+      "info": "Blank shows it on every product using this template."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why you will like it"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "One line"
+    },
+    {
+      "type": "header",
+      "content": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Your own photo",
+      "info": "Blank uses a photo of the product being viewed."
+    },
+    {
+      "type": "range",
+      "id": "photo",
+      "label": "Product photo number",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "zoom",
+      "label": "Zoom",
+      "min": 80,
+      "max": 300,
+      "step": 10,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "focus_x",
+      "label": "Center, left to right",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "focus_y",
+      "label": "Center, top to bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "soft_color",
+      "label": "Photo background",
+      "default": "#F4EEDA"
+    },
+    {
+      "type": "color",
+      "id": "soft_color_2",
+      "label": "Second color",
+      "default": "#FAF7EF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "sparkle",
+              "label": "Sparkle"
+            },
+            {
+              "value": "drop",
+              "label": "Drop"
+            },
+            {
+              "value": "moon",
+              "label": "Moon"
+            },
+            {
+              "value": "sun",
+              "label": "Sun"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "layers",
+              "label": "Layers"
+            },
+            {
+              "value": "hand",
+              "label": "Hand"
+            },
+            {
+              "value": "stick",
+              "label": "Stick"
+            },
+            {
+              "value": "jar",
+              "label": "Jar"
+            },
+            {
+              "value": "bottle",
+              "label": "Bottle"
+            },
+            {
+              "value": "bag",
+              "label": "Bag"
+            },
+            {
+              "value": "eye",
+              "label": "Eye"
+            },
+            {
+              "value": "brush",
+              "label": "Brush"
+            },
+            {
+              "value": "pack",
+              "label": "Pack"
+            }
+          ],
+          "default": "sparkle"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Benefit"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Miloir benefits",
+      "blocks": [
+        {
+          "type": "benefit"
+        },
+        {
+          "type": "benefit"
+        },
+        {
+          "type": "benefit"
+        },
+        {
+          "type": "benefit"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

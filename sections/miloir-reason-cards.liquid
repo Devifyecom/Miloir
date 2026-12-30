@@ -2,6 +2,7 @@
 {%- if s.only_product == blank or s.only_product.id == product.id -%}
 {{ 'miloir-base.css' | asset_url | stylesheet_tag }}
 {{ 'miloir-pdp.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-story.css' | asset_url | stylesheet_tag }}
 {%- capture picked -%}{% render 'miloir-current-variant', product: product, option_name: s.pack_option, position: s.default_pack %}{%- endcapture -%}
 {%- liquid
   assign picked_id = picked | strip | plus: 0
@@ -18,7 +19,11 @@
       {%- for block in section.blocks -%}
         {%- assign b = block.settings -%}
         <article class="mlr-reason" {{ block.shopify_attributes }}>
-          {% render 'miloir-image', image: b.image, product: product, sizes: '(min-width: 1200px) 600px, (min-width: 750px) 50vw, 100vw', class: 'mlr-reason__media' %}
+          {%- if b.image == blank and b.zoom != blank -%}
+            {% render 'miloir-crop', product: product, photo: b.photo, zoom: b.zoom, x: b.focus_x, y: b.focus_y, class: 'mlr-reason__media' %}
+          {%- else -%}
+            {% render 'miloir-image', image: b.image, product: product, sizes: '(min-width: 1200px) 600px, (min-width: 750px) 50vw, 100vw', class: 'mlr-reason__media' %}
+          {%- endif -%}
           <div class="mlr-reason__copy">
             <p class="mlr-reason__number">{{ forloop.index | prepend: '0' }}{% if b.label != blank %} {{ b.label | escape }}{% endif %}</p>
             <h3 class="mlr__title">{{ b.heading | escape }}</h3>
@@ -52,6 +57,10 @@
   "blocks": [
     { "type": "card", "name": "Reason", "settings": [
       { "type": "image_picker", "id": "image", "label": "Image", "info": "1200 x 1000 px. The product photo shows until you choose one." },
+      { "type": "range", "id": "photo", "label": "Product photo number", "info": "Used when no image is chosen.", "min": 1, "max": 10, "step": 1, "default": 1 },
+      { "type": "range", "id": "zoom", "label": "Zoom", "min": 80, "max": 300, "step": 10, "unit": "%", "default": 80 },
+      { "type": "range", "id": "focus_x", "label": "Center, left to right", "min": 0, "max": 100, "step": 2, "unit": "%", "default": 50 },
+      { "type": "range", "id": "focus_y", "label": "Center, top to bottom", "min": 0, "max": 100, "step": 2, "unit": "%", "default": 50 },
       { "type": "text", "id": "label", "label": "Short line by the number" },
       { "type": "text", "id": "heading", "label": "Heading", "default": "Reason" },
       { "type": "textarea", "id": "ticks", "label": "Ticks", "info": "One per line, up to four." },

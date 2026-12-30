@@ -1,0 +1,422 @@
+{
+  "sections": {
+    "main": {
+      "type": "miloir-pdp-main",
+      "blocks": {
+        "t1": {
+          "type": "trust",
+          "settings": {
+            "icon": "shipping",
+            "text": "[NEEDS INPUT] Shipping"
+          }
+        },
+        "t2": {
+          "type": "trust",
+          "settings": {
+            "icon": "returns",
+            "text": "90-day returns on unopened items"
+          }
+        },
+        "t3": {
+          "type": "trust",
+          "settings": {
+            "icon": "secure",
+            "text": "Secure Shopify checkout"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "best_pack": 3,
+        "best_label": "Best value",
+        "pack_legend": "",
+        "saving_text": "Save [amount]",
+        "each_text": "[price] each",
+        "show_express": true,
+        "show_payment_icons": true,
+        "show_sticky": true,
+        "pairs": [
+          "papaya-vitamin-c-facial-cleanser",
+          "pdrn-pink-collagen-gel-toner-pads",
+          "sadoer-collagen-sheet-masks"
+        ],
+        "pairs_heading": "Pairs well with",
+        "pairs_button": "Add",
+        "benefits_heading": "Why you will like it",
+        "how_heading": "How to use",
+        "details_label": "Details",
+        "how_label": "How to use",
+        "ingredients_label": "Ingredients",
+        "ingredients": "<p>[NEEDS INPUT] Full ingredient list from the packaging.</p>",
+        "shipping_label": "Shipping and returns",
+        "shipping": "<p>[NEEDS INPUT] Real delivery times, shipping cost and return terms.</p>",
+        "soft_color": "#E4F1E8",
+        "badge_color": "#e3f2e6"
+      }
+    },
+    "benefits": {
+      "type": "miloir-benefits",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "heading": "Tea tree and centella",
+            "text": "The toner also contains BHA."
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "heading": "Light ampoule",
+            "text": "Leaves skin feeling calm and hydrated."
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "heading": "Fresh, not tight",
+            "text": "Sweeps away leftover oil and buildup."
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "layers",
+            "heading": "A matched routine",
+            "text": "Toner first, ampoule second."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "heading": "Why you will like it",
+        "text": "Two simple steps for oily and combination skin.",
+        "soft_color": "#E4F1E8",
+        "soft_color_2": "#F7F8F3",
+        "photo": 1,
+        "zoom": 100,
+        "focus_x": 50,
+        "focus_y": 50
+      }
+    },
+    "spot1": {
+      "type": "miloir-spotlight",
+      "settings": {
+        "heading": "Step one: the toner",
+        "text": "<p>It sweeps away leftover oil and buildup after cleansing.</p>",
+        "ticks": "Centella asiatica extract 2%\nTea tree extract 2%\nBHA 2%",
+        "photo_right": false,
+        "show_button": true,
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "soft_color": "#E4F1E8",
+        "photo": 1,
+        "zoom": 180,
+        "focus_x": 28,
+        "focus_y": 50
+      }
+    },
+    "steps": {
+      "type": "miloir-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "heading": "Cleanse",
+            "text": "Cleanse and dry your face."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "heading": "Tone",
+            "text": "Apply toner with a cotton pad, 2 to 3 evenings a week to start."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "heading": "Ampoule",
+            "text": "Smooth a few drops of ampoule over the face."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "heading": "Finish",
+            "text": "Follow with moisturizer, and sunscreen in the morning."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "heading": "How to use",
+        "text": "",
+        "soft_color_2": "#F7F8F3"
+      }
+    },
+    "spot2": {
+      "type": "miloir-spotlight",
+      "settings": {
+        "heading": "Step two: the ampoule",
+        "text": "<p>A lightweight artichoke ampoule that follows the toner.</p>",
+        "ticks": "30ml / 1.01 fl oz\nA few drops over the face\nLeaves skin feeling calm",
+        "photo_right": true,
+        "show_button": false,
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "soft_color": "#E4F1E8",
+        "photo": 1,
+        "zoom": 200,
+        "focus_x": 78,
+        "focus_y": 62
+      }
+    },
+    "compare": {
+      "type": "miloir-compare",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "feature": "What you get",
+            "tick": true,
+            "ours": "Toner and ampoule",
+            "theirs": "Varies by set"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "feature": "Toner",
+            "tick": true,
+            "ours": "100ml",
+            "theirs": "Varies by brand"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "feature": "Ampoule",
+            "tick": true,
+            "ours": "30ml",
+            "theirs": "Varies by brand"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "feature": "Contains BHA",
+            "tick": true,
+            "ours": "Yes, 2% in the toner",
+            "theirs": "Varies by formula"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "heading": "Know what you get before you buy",
+        "text": "<p>Buying toner and serum separately means matching them yourself. Here is what this set offers.</p>",
+        "ours": "This set",
+        "theirs": "Typical set",
+        "soft_color": "#E4F1E8"
+      }
+    },
+    "facts": {
+      "type": "miloir-facts",
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Toner",
+            "value": "100ml / 3.38 fl oz"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "Ampoule",
+            "value": "30ml / 1.01 fl oz"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "Toner label",
+            "value": "Centella asiatica extract 2%, tea tree extract 2%, BHA 2%"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "label": "After opening",
+            "value": "Best used within 12 months"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "heading": "The details",
+        "care_heading": "Good to know",
+        "care": "Contains salicylic acid (BHA) and glycolic acid. Do not use if you are allergic to aspirin.\nAsk a doctor first if you are pregnant.\nUse sunscreen.\nFor external use only.\nPatch test on your inner arm 24 hours before first use.\nAvoid broken or irritated skin, and stop using it if redness or itching occurs.",
+        "soft_color": "#E4F1E8"
+      }
+    },
+    "guarantee": {
+      "type": "miloir-guarantee",
+      "settings": {
+        "heading": "Our return promise",
+        "text": "<p>Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect.</p>",
+        "button_label": "Back to the set",
+        "background": "#E4F1E8"
+      }
+    },
+    "related": {
+      "type": "miloir-bestsellers",
+      "settings": {
+        "heading": "Complete your routine",
+        "products": [
+          "papaya-vitamin-c-facial-cleanser",
+          "pdrn-pink-collagen-gel-toner-pads",
+          "sadoer-collagen-sheet-masks",
+          "neck-face-moisturizing-care-stick"
+        ],
+        "button_label": "Add to cart",
+        "choose_label": "Quick add",
+        "badge_text": "Save [percent]",
+        "pack_badge_text": "Save up to [percent]",
+        "badge_background": "#E3F2E6",
+        "card_background": "#FFFFFF"
+      }
+    },
+    "videos": {
+      "type": "miloir-videos",
+      "settings": {
+        "heading": "See it in use",
+        "paid_label": "Paid partnership"
+      }
+    },
+    "reviews": {
+      "type": "miloir-reviews",
+      "settings": {
+        "heading": "Customer reviews"
+      }
+    },
+    "faq": {
+      "type": "miloir-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How often should I use the toner?",
+            "answer": "<p>Start with 2 to 3 evenings a week.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it if I am allergic to aspirin?",
+            "answer": "<p>No. It contains salicylic acid (BHA). Do not use it if you are allergic to aspirin.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it while pregnant?",
+            "answer": "<p>Ask a doctor first.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need sunscreen?",
+            "answer": "<p>Yes. Use sunscreen in the morning.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>[NEEDS INPUT] Real processing and delivery times.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return my order?",
+            "answer": "<p>Yes. Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "heading": "Frequently asked questions",
+        "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Send us a message</a>.</p>",
+        "email": "",
+        "two_columns": true,
+        "row_background": "#E4F1E8"
+      }
+    },
+    "newsletter": {
+      "type": "miloir-newsletter",
+      "settings": {
+        "heading": "Beauty news from Miloir",
+        "text": "New products and simple how-tos, sent to your inbox.",
+        "placeholder": "Your email address",
+        "button_label": "Sign up",
+        "note": "You can unsubscribe at any time.",
+        "background": "#151515"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "benefits",
+    "spot1",
+    "steps",
+    "spot2",
+    "compare",
+    "facts",
+    "guarantee",
+    "related",
+    "videos",
+    "reviews",
+    "faq",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,24 @@
+{%- comment -%}
+  Product photo with an adjustable zoom, so one packshot can give several views.
+  Accepts: image (optional), product, photo (position), zoom, x, y, class
+{%- endcomment -%}
+{%- liquid
+  assign index = photo | minus: 1
+  assign shot = image
+  if shot == blank
+    assign shot = product.media[index].preview_image | default: product.featured_image
+  endif
+  assign scale = zoom | divided_by: 100.0
+  assign move_x = 50 | minus: x
+  assign move_y = 50 | minus: y
+  assign wide = scale | times: 50 | ceil
+  assign full = scale | times: 100 | ceil
+  capture mlr_sizes
+    echo '(min-width: 750px) ' | append: wide | append: 'vw, ' | append: full | append: 'vw'
+  endcapture
+-%}
+<div class="mlr-crop {{ class }}" style="--mlr-zoom: {{ scale }}; --mlr-x: {{ move_x }}%; --mlr-y: {{ move_y }}%;">
+  {%- if shot != blank -%}
+    {{ shot | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000, 1400, 1800, 2400', sizes: mlr_sizes, alt: shot.alt }}
+  {%- endif -%}
+</div>

@@ -1,0 +1,422 @@
+{
+  "sections": {
+    "main": {
+      "type": "miloir-pdp-main",
+      "blocks": {
+        "t1": {
+          "type": "trust",
+          "settings": {
+            "icon": "shipping",
+            "text": "[NEEDS INPUT] Shipping"
+          }
+        },
+        "t2": {
+          "type": "trust",
+          "settings": {
+            "icon": "returns",
+            "text": "90-day returns on unopened items"
+          }
+        },
+        "t3": {
+          "type": "trust",
+          "settings": {
+            "icon": "secure",
+            "text": "Secure Shopify checkout"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "best_pack": 3,
+        "best_label": "Best value",
+        "pack_legend": "",
+        "saving_text": "Save [amount]",
+        "each_text": "[price] each",
+        "show_express": true,
+        "show_payment_icons": true,
+        "show_sticky": true,
+        "pairs": [
+          "sadoer-collagen-sheet-masks",
+          "peptide-caffeine-hydrogel-under-eye-patches",
+          "pdrn-pink-collagen-gel-toner-pads"
+        ],
+        "pairs_heading": "Pairs well with",
+        "pairs_button": "Add",
+        "benefits_heading": "Why you will like it",
+        "how_heading": "How to use",
+        "details_label": "Details",
+        "how_label": "How to use",
+        "ingredients_label": "Ingredients",
+        "ingredients": "<p>[NEEDS INPUT] Full ingredient list from the packaging.</p>",
+        "shipping_label": "Shipping and returns",
+        "shipping": "<p>[NEEDS INPUT] Real delivery times, shipping cost and return terms.</p>",
+        "soft_color": "#FBE9EA",
+        "badge_color": "#e3f2e6"
+      }
+    },
+    "benefits": {
+      "type": "miloir-benefits",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "moon",
+            "heading": "Works while you sleep",
+            "text": "Brush it on over your night skincare and go to bed."
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "layers",
+            "heading": "No sticky pillow",
+            "text": "It sets into a thin film in about 15 to 20 minutes."
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "heading": "Holds in moisture",
+            "text": "Helps keep in the moisture from your evening routine."
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "heading": "A satisfying peel",
+            "text": "Lifts away in one piece in the morning."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "heading": "Why you will like it",
+        "text": "A clear gel mask that dries into a light, flexible film while you sleep.",
+        "soft_color": "#FBE9EA",
+        "soft_color_2": "#FFF8EA",
+        "photo": 4,
+        "zoom": 120,
+        "focus_x": 50,
+        "focus_y": 76
+      }
+    },
+    "spot1": {
+      "type": "miloir-spotlight",
+      "settings": {
+        "heading": "Wake up to soft, fresh-looking skin",
+        "text": "<p>The mask dries over your usual serum or cream, then lifts away in the morning.</p>",
+        "ticks": "Clear gel peel-off mask\n75ml per tube\nRinse off any residue after peeling",
+        "photo_right": false,
+        "show_button": true,
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "soft_color": "#FBE9EA",
+        "photo": 1,
+        "zoom": 80,
+        "focus_x": 50,
+        "focus_y": 50
+      }
+    },
+    "steps": {
+      "type": "miloir-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "heading": "Prep",
+            "text": "Cleanse, then apply your usual serum or cream and let it sink in."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "heading": "Spread",
+            "text": "Smooth on a thin, even layer. Avoid eyes, eyebrows, lips and hairline."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "heading": "Let it dry",
+            "text": "Wait about 15 to 20 minutes, until it feels dry, before lying down."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "heading": "Peel",
+            "text": "In the morning, peel gently from the edges and rinse off any residue."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "heading": "How to use",
+        "text": "",
+        "soft_color_2": "#FFF8EA"
+      }
+    },
+    "spot2": {
+      "type": "miloir-spotlight",
+      "settings": {
+        "heading": "Choose pink collagen, turmeric or both",
+        "text": "<p>Pick one tube, add a brush for a smooth, even layer, or try both masks in the Glow Duo.</p>",
+        "ticks": "Pink Collagen, with or without a brush\nTurmeric with a brush\nGlow Duo: one of each tube and one brush",
+        "photo_right": true,
+        "show_button": false,
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "soft_color": "#FBE9EA",
+        "photo": 3,
+        "zoom": 90,
+        "focus_x": 50,
+        "focus_y": 50
+      }
+    },
+    "compare": {
+      "type": "miloir-compare",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "feature": "When you use it",
+            "tick": true,
+            "ours": "Overnight",
+            "theirs": "Varies"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "feature": "Finish",
+            "tick": true,
+            "ours": "Dries to a thin film",
+            "theirs": "Varies by formula"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "feature": "Removal",
+            "tick": true,
+            "ours": "Peels off, then a quick rinse",
+            "theirs": "Peel, rinse or wipe"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "feature": "Brush",
+            "tick": true,
+            "ours": "Included in three of four sets",
+            "theirs": "Varies by set"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "heading": "Know what you get before you buy",
+        "text": "<p>Night masks differ in texture and in how you remove them. Here is what this one offers.</p>",
+        "ours": "This mask",
+        "theirs": "Typical mask",
+        "soft_color": "#FBE9EA"
+      }
+    },
+    "facts": {
+      "type": "miloir-facts",
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Net content",
+            "value": "75ml per tube"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "Type",
+            "value": "Gel peel-off mask"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "Glow Duo",
+            "value": "One collagen tube, one turmeric tube and one brush"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "label": "Drying time",
+            "value": "About 15 to 20 minutes"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "heading": "The details",
+        "care_heading": "Good to know",
+        "care": "For external use only.\nPatch test on your inner arm 24 hours before first use.\nAvoid broken or irritated skin, and stop using it if redness or itching occurs.\nKeep away from eyes, eyebrows, lips and hairline.\nTurmeric may lightly stain fabric.",
+        "soft_color": "#FBE9EA"
+      }
+    },
+    "guarantee": {
+      "type": "miloir-guarantee",
+      "settings": {
+        "heading": "Our return promise",
+        "text": "<p>Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect.</p>",
+        "button_label": "Choose your pack",
+        "background": "#FBE9EA"
+      }
+    },
+    "related": {
+      "type": "miloir-bestsellers",
+      "settings": {
+        "heading": "Complete your routine",
+        "products": [
+          "sadoer-collagen-sheet-masks",
+          "peptide-caffeine-hydrogel-under-eye-patches",
+          "pdrn-pink-collagen-gel-toner-pads",
+          "papaya-vitamin-c-facial-cleanser"
+        ],
+        "button_label": "Add to cart",
+        "choose_label": "Quick add",
+        "badge_text": "Save [percent]",
+        "pack_badge_text": "Save up to [percent]",
+        "badge_background": "#E3F2E6",
+        "card_background": "#FFFFFF"
+      }
+    },
+    "videos": {
+      "type": "miloir-videos",
+      "settings": {
+        "heading": "See it in use",
+        "paid_label": "Paid partnership"
+      }
+    },
+    "reviews": {
+      "type": "miloir-reviews",
+      "settings": {
+        "heading": "Customer reviews"
+      }
+    },
+    "faq": {
+      "type": "miloir-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Will it stick to my pillow?",
+            "answer": "<p>It sets into a thin film. Wait until it feels dry, about 15 to 20 minutes, before lying down.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it over my night cream?",
+            "answer": "<p>Yes. Apply your usual serum or cream first and let it sink in.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Does it come with a brush?",
+            "answer": "<p>Every set includes a brush except Pink Collagen Mask on its own.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can turmeric stain?",
+            "answer": "<p>Turmeric may lightly stain fabric, so take care with pillowcases and towels.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>[NEEDS INPUT] Real processing and delivery times.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return my order?",
+            "answer": "<p>Yes. Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "heading": "Frequently asked questions",
+        "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Send us a message</a>.</p>",
+        "email": "",
+        "two_columns": true,
+        "row_background": "#FBE9EA"
+      }
+    },
+    "newsletter": {
+      "type": "miloir-newsletter",
+      "settings": {
+        "heading": "Beauty news from Miloir",
+        "text": "New products and simple how-tos, sent to your inbox.",
+        "placeholder": "Your email address",
+        "button_label": "Sign up",
+        "note": "You can unsubscribe at any time.",
+        "background": "#151515"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "benefits",
+    "spot1",
+    "steps",
+    "spot2",
+    "compare",
+    "facts",
+    "guarantee",
+    "related",
+    "videos",
+    "reviews",
+    "faq",
+    "newsletter"
+  ]
+}

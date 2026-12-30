@@ -1,0 +1,422 @@
+{
+  "sections": {
+    "main": {
+      "type": "miloir-pdp-main",
+      "blocks": {
+        "t1": {
+          "type": "trust",
+          "settings": {
+            "icon": "shipping",
+            "text": "[NEEDS INPUT] Shipping"
+          }
+        },
+        "t2": {
+          "type": "trust",
+          "settings": {
+            "icon": "returns",
+            "text": "90-day returns on unopened items"
+          }
+        },
+        "t3": {
+          "type": "trust",
+          "settings": {
+            "icon": "secure",
+            "text": "Secure Shopify checkout"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "best_pack": 3,
+        "best_label": "Best value",
+        "pack_legend": "",
+        "saving_text": "Save [amount]",
+        "each_text": "[price] each",
+        "show_express": true,
+        "show_payment_icons": true,
+        "show_sticky": true,
+        "pairs": [
+          "pdrn-pink-collagen-gel-toner-pads",
+          "curling-lash-mascara-panthenol",
+          "sadoer-collagen-sheet-masks"
+        ],
+        "pairs_heading": "Pairs well with",
+        "pairs_button": "Add",
+        "benefits_heading": "Why you will like it",
+        "how_heading": "How to use",
+        "details_label": "Details",
+        "how_label": "How to use",
+        "ingredients_label": "Ingredients",
+        "ingredients": "<p>[NEEDS INPUT] Full ingredient list from the packaging.</p>",
+        "shipping_label": "Shipping and returns",
+        "shipping": "<p>[NEEDS INPUT] Real delivery times, shipping cost and return terms.</p>",
+        "soft_color": "#FCE6EA",
+        "badge_color": "#e3f2e6"
+      }
+    },
+    "benefits": {
+      "type": "miloir-benefits",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "heading": "Cool and refreshing",
+            "text": "Cooling gel feels refreshing on puffy mornings."
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "eye",
+            "heading": "Fresher-looking eyes",
+            "text": "Leaves skin feeling hydrated and looking fresher."
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "brush",
+            "heading": "Ready for makeup",
+            "text": "Helps makeup sit more smoothly."
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "jar",
+            "heading": "30 uses per jar",
+            "text": "60 patches, two for each use."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "heading": "Why you will like it",
+        "text": "A cool reset for tired-looking eyes while you sip your coffee.",
+        "soft_color": "#FCE6EA",
+        "soft_color_2": "#F5F6F7",
+        "photo": 2,
+        "zoom": 190,
+        "focus_x": 68,
+        "focus_y": 56
+      }
+    },
+    "spot1": {
+      "type": "miloir-spotlight",
+      "settings": {
+        "heading": "Peptide, caffeine and niacinamide",
+        "text": "<p>Soft hydrogel patches that hug the under-eye area.</p>",
+        "ticks": "With caffeine and niacinamide\nWith copper tripeptide-1\nAlso lists collagen and adenosine",
+        "photo_right": false,
+        "show_button": true,
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "soft_color": "#FCE6EA",
+        "photo": 1,
+        "zoom": 190,
+        "focus_x": 48,
+        "focus_y": 22
+      }
+    },
+    "steps": {
+      "type": "miloir-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "heading": "Prep",
+            "text": "Cleanse and dry the under-eye area."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "heading": "Lift",
+            "text": "Lift out two patches with the spatula."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "heading": "Place",
+            "text": "Set one under each eye, just below the lash line, for 20 minutes."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "heading": "Pat in",
+            "text": "Remove and pat in the remaining essence."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "heading": "How to use",
+        "text": "",
+        "soft_color_2": "#F5F6F7"
+      }
+    },
+    "spot2": {
+      "type": "miloir-spotlight",
+      "settings": {
+        "heading": "Part of your morning in 20 minutes",
+        "text": "<p>Pop them on while you get ready, then carry on with your day.</p>",
+        "ticks": "Spatula to lift the patches\n60 patches (30 pairs) per jar\nAvailable as 1, 2 or 3 jars",
+        "photo_right": true,
+        "show_button": false,
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "soft_color": "#FCE6EA",
+        "photo": 2,
+        "zoom": 150,
+        "focus_x": 60,
+        "focus_y": 62
+      }
+    },
+    "compare": {
+      "type": "miloir-compare",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "feature": "Material",
+            "tick": true,
+            "ours": "Soft hydrogel",
+            "theirs": "Hydrogel, fabric or other"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "feature": "Count",
+            "tick": true,
+            "ours": "60 patches, 30 uses",
+            "theirs": "Varies by jar"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "feature": "With caffeine and niacinamide",
+            "tick": true,
+            "ours": "Yes",
+            "theirs": "Varies by formula"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "feature": "Pack choices",
+            "tick": true,
+            "ours": "1, 2 or 3 jars",
+            "theirs": "Varies by store"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "heading": "Know what you get before you buy",
+        "text": "<p>Eye patches differ in material, count and ingredients. Here is what these offer.</p>",
+        "ours": "These patches",
+        "theirs": "Typical patches",
+        "soft_color": "#FCE6EA"
+      }
+    },
+    "facts": {
+      "type": "miloir-facts",
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Count",
+            "value": "60 patches (30 pairs) per jar"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "Listed ingredients include",
+            "value": "Collagen, copper tripeptide-1, niacinamide, adenosine, caffeine"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "Made in",
+            "value": "China"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "label": "After opening",
+            "value": "Best used within 18 months"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "heading": "The details",
+        "care_heading": "Good to know",
+        "care": "Do not place inside the eye. If product gets into the eye, rinse with water.\nFor external use only.\nPatch test on your inner arm 24 hours before first use.\nAvoid broken or irritated skin, and stop using it if redness or itching occurs.",
+        "soft_color": "#FCE6EA"
+      }
+    },
+    "guarantee": {
+      "type": "miloir-guarantee",
+      "settings": {
+        "heading": "Our return promise",
+        "text": "<p>Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect.</p>",
+        "button_label": "Choose your pack",
+        "background": "#FCE6EA"
+      }
+    },
+    "related": {
+      "type": "miloir-bestsellers",
+      "settings": {
+        "heading": "Complete your routine",
+        "products": [
+          "pdrn-pink-collagen-gel-toner-pads",
+          "curling-lash-mascara-panthenol",
+          "sadoer-collagen-sheet-masks",
+          "pdrn-pink-collagen-multi-balm-stick"
+        ],
+        "button_label": "Add to cart",
+        "choose_label": "Quick add",
+        "badge_text": "Save [percent]",
+        "pack_badge_text": "Save up to [percent]",
+        "badge_background": "#E3F2E6",
+        "card_background": "#FFFFFF"
+      }
+    },
+    "videos": {
+      "type": "miloir-videos",
+      "settings": {
+        "heading": "See it in use",
+        "paid_label": "Paid partnership"
+      }
+    },
+    "reviews": {
+      "type": "miloir-reviews",
+      "settings": {
+        "heading": "Customer reviews"
+      }
+    },
+    "faq": {
+      "type": "miloir-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long do I leave them on?",
+            "answer": "<p>Leave them under your eyes for 20 minutes, then pat in the remaining essence.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How many uses are in a jar?",
+            "answer": "<p>Each jar has 60 patches, enough for 30 uses.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I wear makeup afterwards?",
+            "answer": "<p>Yes. They help makeup sit more smoothly.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What if some gets into my eye?",
+            "answer": "<p>Rinse with water. Do not place the patches inside the eye.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>[NEEDS INPUT] Real processing and delivery times.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return my order?",
+            "answer": "<p>Yes. Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "heading": "Frequently asked questions",
+        "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Send us a message</a>.</p>",
+        "email": "",
+        "two_columns": true,
+        "row_background": "#FCE6EA"
+      }
+    },
+    "newsletter": {
+      "type": "miloir-newsletter",
+      "settings": {
+        "heading": "Beauty news from Miloir",
+        "text": "New products and simple how-tos, sent to your inbox.",
+        "placeholder": "Your email address",
+        "button_label": "Sign up",
+        "note": "You can unsubscribe at any time.",
+        "background": "#151515"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "benefits",
+    "spot1",
+    "steps",
+    "spot2",
+    "compare",
+    "facts",
+    "guarantee",
+    "related",
+    "videos",
+    "reviews",
+    "faq",
+    "newsletter"
+  ]
+}

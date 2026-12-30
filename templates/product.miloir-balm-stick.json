@@ -1,0 +1,414 @@
+{
+  "sections": {
+    "main": {
+      "type": "miloir-pdp-main",
+      "blocks": {
+        "t1": {
+          "type": "trust",
+          "settings": {
+            "icon": "shipping",
+            "text": "[NEEDS INPUT] Shipping"
+          }
+        },
+        "t2": {
+          "type": "trust",
+          "settings": {
+            "icon": "returns",
+            "text": "90-day returns on unopened items"
+          }
+        },
+        "t3": {
+          "type": "trust",
+          "settings": {
+            "icon": "secure",
+            "text": "Secure Shopify checkout"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "best_pack": 3,
+        "best_label": "Best value",
+        "pack_legend": "",
+        "saving_text": "Save [amount]",
+        "each_text": "[price] each",
+        "show_express": true,
+        "show_payment_icons": true,
+        "show_sticky": true,
+        "pairs": [
+          "pdrn-pink-collagen-gel-toner-pads",
+          "peptide-caffeine-hydrogel-under-eye-patches",
+          "neck-face-moisturizing-care-stick"
+        ],
+        "pairs_heading": "Pairs well with",
+        "pairs_button": "Add",
+        "benefits_heading": "Why you will like it",
+        "how_heading": "How to use",
+        "details_label": "Details",
+        "how_label": "How to use",
+        "ingredients_label": "Ingredients",
+        "ingredients": "<p>[NEEDS INPUT] Full ingredient list from the packaging.</p>",
+        "shipping_label": "Shipping and returns",
+        "shipping": "<p>[NEEDS INPUT] Real delivery times, shipping cost and return terms.</p>",
+        "soft_color": "#FDE8F0",
+        "badge_color": "#e3f2e6"
+      }
+    },
+    "benefits": {
+      "type": "miloir-benefits",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "heading": "Softens dry spots",
+            "text": "Softens the look of dry, tired skin."
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "heading": "Fresh, dewy finish",
+            "text": "A quick swipe leaves a dewy look."
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "stick",
+            "heading": "No jar, no mess",
+            "text": "Twist up, glide on and pat in."
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "layers",
+            "heading": "With or without makeup",
+            "text": "Glides on over bare skin or under light makeup."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "heading": "Why you will like it",
+        "text": "A pocket-size balm for dry spots, wherever you are.",
+        "soft_color": "#FDE8F0",
+        "soft_color_2": "#FCF4F7",
+        "photo": 2,
+        "zoom": 110,
+        "focus_x": 50,
+        "focus_y": 50
+      }
+    },
+    "spot1": {
+      "type": "miloir-spotlight",
+      "settings": {
+        "heading": "One stick for face, eyes and neck",
+        "text": "<p>Swipe it over the face, eye area, neck or smile lines whenever skin feels dry.</p>",
+        "ticks": "Face and eye area\nNeck and smile lines\nReapply during the day",
+        "photo_right": false,
+        "show_button": true,
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "soft_color": "#FDE8F0",
+        "photo": 1,
+        "zoom": 80,
+        "focus_x": 50,
+        "focus_y": 50
+      }
+    },
+    "steps": {
+      "type": "miloir-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "heading": "Start clean",
+            "text": "Begin with clean, dry skin."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "heading": "Glide",
+            "text": "Twist up a small amount and glide over dry areas."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "heading": "Pat",
+            "text": "Pat in gently with a fingertip."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "heading": "Repeat",
+            "text": "Reapply during the day whenever skin feels dry."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "heading": "How to use",
+        "text": "",
+        "soft_color_2": "#FCF4F7"
+      }
+    },
+    "spot2": {
+      "type": "miloir-spotlight",
+      "settings": {
+        "heading": "Small enough to go everywhere",
+        "text": "<p>A twist-up stick that fits in a pocket, makeup bag or carry-on.</p>",
+        "ticks": "10g / 0.35 oz per stick\nFeatured ingredients on pack: PDRN and collagen\nAvailable as 1, 2 or 3 sticks",
+        "photo_right": true,
+        "show_button": false,
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "soft_color": "#FDE8F0",
+        "photo": 2,
+        "zoom": 170,
+        "focus_x": 52,
+        "focus_y": 34
+      }
+    },
+    "compare": {
+      "type": "miloir-compare",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "feature": "Format",
+            "tick": true,
+            "ours": "Twist-up stick",
+            "theirs": "Stick, pot or tube"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "feature": "Where to use it",
+            "tick": true,
+            "ours": "Face, eye area, neck, smile lines",
+            "theirs": "Varies by product"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "feature": "Finish",
+            "tick": true,
+            "ours": "Fresh and dewy",
+            "theirs": "Varies by formula"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "feature": "Pack choices",
+            "tick": true,
+            "ours": "1, 2 or 3",
+            "theirs": "Varies by store"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "heading": "Know what you get before you buy",
+        "text": "<p>Balms differ in format and finish. Here is what this one offers.</p>",
+        "ours": "This balm",
+        "theirs": "Typical balm",
+        "soft_color": "#FDE8F0"
+      }
+    },
+    "facts": {
+      "type": "miloir-facts",
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Net weight",
+            "value": "10g / 0.35 oz per stick"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "Featured on pack",
+            "value": "PDRN and collagen"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "After opening",
+            "value": "Best used within 12 months"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "settings": {
+        "heading": "The details",
+        "care_heading": "Good to know",
+        "care": "PDRN is commonly sourced from fish. Do not use if you have a fish allergy.\nFor external use only.\nPatch test on your inner arm 24 hours before first use.\nAvoid broken or irritated skin, and stop using it if redness or itching occurs.",
+        "soft_color": "#FDE8F0"
+      }
+    },
+    "guarantee": {
+      "type": "miloir-guarantee",
+      "settings": {
+        "heading": "Our return promise",
+        "text": "<p>Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect.</p>",
+        "button_label": "Choose your pack",
+        "background": "#FDE8F0"
+      }
+    },
+    "related": {
+      "type": "miloir-bestsellers",
+      "settings": {
+        "heading": "Complete your routine",
+        "products": [
+          "pdrn-pink-collagen-gel-toner-pads",
+          "peptide-caffeine-hydrogel-under-eye-patches",
+          "neck-face-moisturizing-care-stick",
+          "overnight-collagen-wrapping-mask"
+        ],
+        "button_label": "Add to cart",
+        "choose_label": "Quick add",
+        "badge_text": "Save [percent]",
+        "pack_badge_text": "Save up to [percent]",
+        "badge_background": "#E3F2E6",
+        "card_background": "#FFFFFF"
+      }
+    },
+    "videos": {
+      "type": "miloir-videos",
+      "settings": {
+        "heading": "See it in use",
+        "paid_label": "Paid partnership"
+      }
+    },
+    "reviews": {
+      "type": "miloir-reviews",
+      "settings": {
+        "heading": "Customer reviews"
+      }
+    },
+    "faq": {
+      "type": "miloir-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I wear makeup with it?",
+            "answer": "<p>Yes. It glides on over bare skin or under light makeup.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Is it safe if I have a fish allergy?",
+            "answer": "<p>No. PDRN is commonly sourced from fish. Do not use it if you have a fish allergy.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I use it?",
+            "answer": "<p>On dry areas of the face, eye area, neck and smile lines.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it last after opening?",
+            "answer": "<p>It is best used within 12 months of opening.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>[NEEDS INPUT] Real processing and delivery times.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return my order?",
+            "answer": "<p>Yes. Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "heading": "Frequently asked questions",
+        "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Send us a message</a>.</p>",
+        "email": "",
+        "two_columns": true,
+        "row_background": "#FDE8F0"
+      }
+    },
+    "newsletter": {
+      "type": "miloir-newsletter",
+      "settings": {
+        "heading": "Beauty news from Miloir",
+        "text": "New products and simple how-tos, sent to your inbox.",
+        "placeholder": "Your email address",
+        "button_label": "Sign up",
+        "note": "You can unsubscribe at any time.",
+        "background": "#151515"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "benefits",
+    "spot1",
+    "steps",
+    "spot2",
+    "compare",
+    "facts",
+    "guarantee",
+    "related",
+    "videos",
+    "reviews",
+    "faq",
+    "newsletter"
+  ]
+}

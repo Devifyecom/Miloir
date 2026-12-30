@@ -1,0 +1,103 @@
+{%- assign s = section.settings -%}
+{%- if s.only_product == blank or s.only_product.id == product.id -%}
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-story.css' | asset_url | stylesheet_tag }}
+<div class="mlr mlr-facts" style="--mlr-soft: {{ s.soft_color }};">
+  <div class="mlr__inner mlr-facts__grid">
+    <div>
+      <h2 class="mlr__title">{{ s.heading | escape }}</h2>
+      <dl class="mlr-facts__list">
+        {%- for block in section.blocks -%}
+          <div class="mlr-facts__row" {{ block.shopify_attributes }}><dt>{{ block.settings.label | escape }}</dt><dd>{{ block.settings.value | escape }}</dd></div>
+        {%- endfor -%}
+      </dl>
+    </div>
+    {%- if s.care != blank -%}
+      <div class="mlr-facts__care">
+        <h2 class="mlr__title mlr__title--sm">{{ s.care_heading | escape }}</h2>
+        <ul role="list">
+          {%- assign lines = s.care | newline_to_br | split: '<br />' -%}
+          {%- for item in lines -%}
+            {%- assign line = item | strip -%}
+            {%- if line != blank -%}<li>{{ line | escape }}</li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Miloir key facts",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "only_product",
+      "label": "Show only on this product",
+      "info": "Blank shows it on every product using this template."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The details"
+    },
+    {
+      "type": "text",
+      "id": "care_heading",
+      "label": "Side panel heading",
+      "default": "Good to know"
+    },
+    {
+      "type": "textarea",
+      "id": "care",
+      "label": "Side panel",
+      "info": "One point per line. Keep every safety warning from the product listing."
+    },
+    {
+      "type": "color",
+      "id": "soft_color",
+      "label": "Side panel color",
+      "default": "#F4EEDA"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Label"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "Value"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Miloir key facts",
+      "blocks": [
+        {
+          "type": "fact"
+        },
+        {
+          "type": "fact"
+        },
+        {
+          "type": "fact"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

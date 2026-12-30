@@ -1,0 +1,422 @@
+{
+  "sections": {
+    "main": {
+      "type": "miloir-pdp-main",
+      "blocks": {
+        "t1": {
+          "type": "trust",
+          "settings": {
+            "icon": "shipping",
+            "text": "[NEEDS INPUT] Shipping"
+          }
+        },
+        "t2": {
+          "type": "trust",
+          "settings": {
+            "icon": "returns",
+            "text": "90-day returns on unopened items"
+          }
+        },
+        "t3": {
+          "type": "trust",
+          "settings": {
+            "icon": "secure",
+            "text": "Secure Shopify checkout"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "best_pack": 3,
+        "best_label": "Best value",
+        "pack_legend": "",
+        "saving_text": "Save [amount]",
+        "each_text": "[price] each",
+        "show_express": true,
+        "show_payment_icons": true,
+        "show_sticky": true,
+        "pairs": [
+          "overnight-collagen-wrapping-mask",
+          "peptide-caffeine-hydrogel-under-eye-patches",
+          "pdrn-pink-collagen-gel-toner-pads"
+        ],
+        "pairs_heading": "Pairs well with",
+        "pairs_button": "Add",
+        "benefits_heading": "Why you will like it",
+        "how_heading": "How to use",
+        "details_label": "Details",
+        "how_label": "How to use",
+        "ingredients_label": "Ingredients",
+        "ingredients": "<p>[NEEDS INPUT] Full ingredient list from the packaging.</p>",
+        "shipping_label": "Shipping and returns",
+        "shipping": "<p>[NEEDS INPUT] Real delivery times, shipping cost and return terms.</p>",
+        "soft_color": "#F9EFD6",
+        "badge_color": "#e3f2e6"
+      }
+    },
+    "benefits": {
+      "type": "miloir-benefits",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "heading": "Hydrated, refreshed look",
+            "text": "Helps skin feel hydrated and look refreshed."
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "pack",
+            "heading": "Sealed one by one",
+            "text": "Each mask is individually sealed for freshness."
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "heading": "No mixing, no rinsing",
+            "text": "Unfold, relax, then pat in the serum."
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "clock",
+            "heading": "15 to 20 minutes",
+            "text": "An easy pause at home or on a trip."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "heading": "Why you will like it",
+        "text": "A relaxing moisture boost, sealed one by one and ready when you are.",
+        "soft_color": "#F9EFD6",
+        "soft_color_2": "#FBF8F0",
+        "photo": 1,
+        "zoom": 110,
+        "focus_x": 48,
+        "focus_y": 50
+      }
+    },
+    "spot1": {
+      "type": "miloir-spotlight",
+      "settings": {
+        "heading": "A mask night whenever you want one",
+        "text": "<p>Each sheet comes soaked in serum, so there is nothing to prepare.</p>",
+        "ticks": "Soaked in serum\n25g per mask\nEasy to pack for a trip",
+        "photo_right": false,
+        "show_button": true,
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "soft_color": "#F9EFD6",
+        "photo": 2,
+        "zoom": 80,
+        "focus_x": 50,
+        "focus_y": 50
+      }
+    },
+    "steps": {
+      "type": "miloir-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "heading": "Prep",
+            "text": "Cleanse and dry your face."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "heading": "Smooth on",
+            "text": "Unfold the mask and smooth it over your face."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "heading": "Relax",
+            "text": "Leave it on for 15 to 20 minutes."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "heading": "Pat in",
+            "text": "Remove, then pat in the remaining serum."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "heading": "How to use",
+        "text": "",
+        "soft_color_2": "#FBF8F0"
+      }
+    },
+    "spot2": {
+      "type": "miloir-spotlight",
+      "settings": {
+        "heading": "Pick 10 or 20",
+        "text": "<p>Good value for regular mask nights, for yourself or to share.</p>",
+        "ticks": "Single-use masks\nFeatured ingredient: collagen\nPacks of 10 or 20",
+        "photo_right": true,
+        "show_button": false,
+        "pack_option": "Pack",
+        "default_pack": 2,
+        "soft_color": "#F9EFD6",
+        "photo": 1,
+        "zoom": 190,
+        "focus_x": 76,
+        "focus_y": 50
+      }
+    },
+    "compare": {
+      "type": "miloir-compare",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "feature": "Packaging",
+            "tick": true,
+            "ours": "Individually sealed",
+            "theirs": "Varies by brand"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "feature": "Weight",
+            "tick": true,
+            "ours": "25g per mask",
+            "theirs": "Varies by brand"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "feature": "Rinsing",
+            "tick": true,
+            "ours": "Not needed",
+            "theirs": "Varies by formula"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "feature": "Pack choices",
+            "tick": true,
+            "ours": "10 or 20",
+            "theirs": "Varies by store"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "heading": "Know what you get before you buy",
+        "text": "<p>Sheet masks differ in size, serum and packaging. Here is what this one offers.</p>",
+        "ours": "This mask",
+        "theirs": "Typical mask",
+        "soft_color": "#F9EFD6"
+      }
+    },
+    "facts": {
+      "type": "miloir-facts",
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Net weight",
+            "value": "25g per mask"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "Featured ingredient",
+            "value": "Collagen"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "Pack sizes",
+            "value": "10 or 20 masks"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "label": "Time on skin",
+            "value": "15 to 20 minutes"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "heading": "The details",
+        "care_heading": "Good to know",
+        "care": "Single use only.\nFor external use only.\nPatch test on your inner arm 24 hours before first use.\nAvoid broken or irritated skin, and stop using it if redness or itching occurs.",
+        "soft_color": "#F9EFD6"
+      }
+    },
+    "guarantee": {
+      "type": "miloir-guarantee",
+      "settings": {
+        "heading": "Our return promise",
+        "text": "<p>Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect.</p>",
+        "button_label": "Choose your pack",
+        "background": "#F9EFD6"
+      }
+    },
+    "related": {
+      "type": "miloir-bestsellers",
+      "settings": {
+        "heading": "Complete your routine",
+        "products": [
+          "overnight-collagen-wrapping-mask",
+          "peptide-caffeine-hydrogel-under-eye-patches",
+          "pdrn-pink-collagen-gel-toner-pads",
+          "pdrn-pink-collagen-multi-balm-stick"
+        ],
+        "button_label": "Add to cart",
+        "choose_label": "Quick add",
+        "badge_text": "Save [percent]",
+        "pack_badge_text": "Save up to [percent]",
+        "badge_background": "#E3F2E6",
+        "card_background": "#FFFFFF"
+      }
+    },
+    "videos": {
+      "type": "miloir-videos",
+      "settings": {
+        "heading": "See it in use",
+        "paid_label": "Paid partnership"
+      }
+    },
+    "reviews": {
+      "type": "miloir-reviews",
+      "settings": {
+        "heading": "Customer reviews"
+      }
+    },
+    "faq": {
+      "type": "miloir-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need to rinse afterwards?",
+            "answer": "<p>No. Remove the mask and pat in the remaining serum.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How long do I leave it on?",
+            "answer": "<p>Relax with it on for 15 to 20 minutes.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I reuse a mask?",
+            "answer": "<p>No. Each mask is for single use only.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Are the masks wrapped separately?",
+            "answer": "<p>Yes. Each mask is sealed on its own.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>[NEEDS INPUT] Real processing and delivery times.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return my order?",
+            "answer": "<p>Yes. Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "heading": "Frequently asked questions",
+        "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Send us a message</a>.</p>",
+        "email": "",
+        "two_columns": true,
+        "row_background": "#F9EFD6"
+      }
+    },
+    "newsletter": {
+      "type": "miloir-newsletter",
+      "settings": {
+        "heading": "Beauty news from Miloir",
+        "text": "New products and simple how-tos, sent to your inbox.",
+        "placeholder": "Your email address",
+        "button_label": "Sign up",
+        "note": "You can unsubscribe at any time.",
+        "background": "#151515"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "benefits",
+    "spot1",
+    "steps",
+    "spot2",
+    "compare",
+    "facts",
+    "guarantee",
+    "related",
+    "videos",
+    "reviews",
+    "faq",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,74 @@
+/* Miloir benefits, spotlights, steps and facts. */
+.mlr-crop { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: var(--mlr-radius); background: var(--mlr-soft, #f4eeda); isolation: isolate; }
+.mlr-crop img { position: absolute; top: 50%; left: 0; display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; transform: translateY(-50%) scale(var(--mlr-zoom, 1)) translate(var(--mlr-x, 0), var(--mlr-y, 0)); }
+
+/* Benefits */
+.mlr-benefits__grid { display: grid; gap: 14px; }
+.mlr-benefits__tiles { display: grid; gap: 14px; }
+.mlr-benefit { display: flex; flex-direction: column; gap: 8px; padding: 24px 22px; border-radius: var(--mlr-radius); background: var(--mlr-soft-2, #faf7ef); }
+.mlr-benefit__icon { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 8px; border-radius: 50%; background: #fff; color: var(--mlr-accent); }
+.mlr .mlr-benefit h3 { font-size: 19px; }
+.mlr-benefit p { font-size: 15px; line-height: 1.5; }
+
+/* Spotlight */
+.mlr.mlr-spot { padding-block: calc(var(--mlr-space) * 0.5); }
+.mlr-spot__grid { display: grid; gap: 24px; align-items: center; }
+.mlr-spot__copy > * + * { margin-top: 14px; }
+.mlr-spot__ticks { display: grid; gap: 12px; }
+.mlr-spot__ticks li { display: flex; gap: 12px; }
+.mlr-spot__ticks .mlr__icon { width: 20px; height: 20px; margin-top: 2px; color: var(--mlr-accent); }
+.mlr .mlr-spot__copy > .mlr__button { margin-top: 24px; }
+
+/* Steps */
+.mlr-steps { --mlr-bg: var(--mlr-soft-2, #faf7ef); }
+.mlr-steps__list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.mlr-step { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding-bottom: 24px; }
+.mlr-step:last-child { padding-bottom: 0; }
+.mlr-step:not(:last-child)::before { content: ''; position: absolute; top: 48px; bottom: 0; left: 24px; width: 1px; background: rgb(21 21 21 / 18%); }
+.mlr-step__number { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; font-family: var(--font-headline); font-size: 20px; }
+.mlr .mlr-step h3 { font-size: 19px; }
+.mlr .mlr-step p { margin-top: 6px; font-size: 15px; line-height: 1.5; }
+
+/* Facts */
+.mlr-facts__grid { display: grid; gap: 28px; align-items: start; }
+.mlr-facts__list { margin: 20px 0 0; }
+.mlr-facts__row { display: grid; grid-template-columns: 38% 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--mlr-line); }
+.mlr-facts__row:last-child { border-bottom: 1px solid var(--mlr-line); }
+.mlr-facts dt { color: var(--mlr-muted); }
+.mlr-facts dd { margin: 0; }
+.mlr-facts__care { padding: 26px 22px; border-radius: var(--mlr-radius); background: var(--mlr-soft, #f4eeda); }
+.mlr-facts__care ul { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.mlr-facts__care li { position: relative; padding-inline-start: 18px; font-size: 15px; line-height: 1.5; }
+.mlr-facts__care li::before { content: ''; position: absolute; top: 0.6em; left: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--mlr-accent); }
+
+@media (min-width: 600px) {
+  .mlr-benefits__tiles { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 750px) {
+  .mlr-spot__grid { grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+  .mlr-spot__grid--flip .mlr-crop { order: 2; }
+  .mlr-steps__list { grid-template-columns: repeat(var(--mlr-steps, 4), minmax(0, 1fr)); gap: 28px; }
+  .mlr-step { display: block; padding: 0; }
+  .mlr-step__number { margin-bottom: 18px; }
+  .mlr-step:not(:last-child)::before { top: 24px; bottom: auto; left: 62px; right: -14px; width: auto; height: 1px; }
+}
+@media (min-width: 990px) {
+  .mlr-crop { aspect-ratio: 6 / 5; }
+  .mlr-benefits__grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .mlr-benefits__tiles { gap: 20px; }
+  .mlr-benefit { padding: 30px 28px; }
+  .mlr-benefits .mlr-crop { height: 100%; aspect-ratio: auto; min-height: 520px; }
+  .mlr-facts__grid { grid-template-columns: 7fr 5fr; gap: 64px; }
+  .mlr-facts__care { padding: 36px 34px; }
+}
+
+/* Zoomed photos inside the reason cards */
+.mlr-reason .mlr-crop { border-radius: 0; aspect-ratio: 1; }
+@media (min-width: 750px) { .mlr-reason .mlr-crop { aspect-ratio: auto; } }
+
+/* Compact benefit tiles on phones */
+@media (max-width: 599px) {
+  .mlr-benefit { display: grid; grid-template-columns: 46px 1fr; gap: 4px 16px; align-items: center; padding: 18px; }
+  .mlr-benefit__icon { grid-row: span 2; margin: 0; }
+  .mlr .mlr-benefit h3 { font-size: 17px; }
+}
