@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -12,7 +21,7 @@
         "link": "shopify://products/curling-lash-mascara-panthenol",
         "text_color": "dark",
         "shade": 50,
-        "background": "#F4EEDA"
+        "background": "#f4eeda"
       }
     },
     "trust": {
@@ -46,7 +55,7 @@
         "t3"
       ],
       "settings": {
-        "background": "#FFFFFF"
+        "background": "#ffffff"
       }
     },
     "bestsellers": {
@@ -63,8 +72,8 @@
         "choose_label": "Quick add",
         "badge_text": "Save [percent]",
         "pack_badge_text": "Save up to [percent]",
-        "badge_background": "#E3F2E6",
-        "card_background": "#FFFFFF"
+        "badge_background": "#e3f2e6",
+        "card_background": "#ffffff"
       }
     },
     "promo": {
@@ -74,26 +83,28 @@
           "type": "tile",
           "settings": {
             "product": "overnight-collagen-wrapping-mask",
+            "link": "",
             "label": "Night care",
             "heading": "Brush it on, go to sleep, peel it off",
             "text": "A clear gel mask that leaves skin feeling soft by morning.",
             "button_label": "Shop the mask",
             "text_color": "dark",
             "shade": 60,
-            "background": "#F4EEDA"
+            "background": "#f4eeda"
           }
         },
         "p2": {
           "type": "tile",
           "settings": {
             "product": "peptide-caffeine-hydrogel-under-eye-patches",
+            "link": "",
             "label": "Eye care",
             "heading": "A cool reset for tired-looking eyes",
             "text": "60 patches, enough for 30 uses.",
             "button_label": "Shop patches",
             "text_color": "dark",
             "shade": 60,
-            "background": "#ECF5E9"
+            "background": "#ecf5e9"
           }
         }
       },
@@ -117,8 +128,9 @@
         "heading": "Our story",
         "text": "<p>[NEEDS INPUT] Two or three sentences on who started Miloir, why, and how you choose your products.</p>",
         "button_label": "About us",
-        "color_front": "#F4EEDA",
-        "color_back": "#ECF5E9"
+        "link": "",
+        "color_front": "#f4eeda",
+        "color_back": "#ecf5e9"
       }
     },
     "faq": {
@@ -128,35 +140,40 @@
           "type": "question",
           "settings": {
             "question": "How long does shipping take?",
-            "answer": "<p>[NEEDS INPUT] Real processing and delivery times, and the free shipping threshold.</p>"
+            "answer": "<p>[NEEDS INPUT] Real processing and delivery times, and the free shipping threshold.</p>",
+            "product": ""
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "Can I return my order?",
-            "answer": "<p>Yes. Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>"
+            "answer": "<p>Yes. Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>",
+            "product": ""
           }
         },
         "q3": {
           "type": "question",
           "settings": {
             "question": "Which payment methods do you accept?",
-            "answer": "<p>[NEEDS INPUT] The payment methods switched on at checkout.</p>"
+            "answer": "<p>[NEEDS INPUT] The payment methods switched on at checkout.</p>",
+            "product": ""
           }
         },
         "q4": {
           "type": "question",
           "settings": {
             "question": "Can I use your products on sensitive skin?",
-            "answer": "<p>Everyone's skin is different. Test skincare on your inner arm 24 hours before first use, and avoid broken or irritated skin. Stop using a product if redness or itching occurs. Each product page lists its own precautions.</p>"
+            "answer": "<p>Everyone's skin is different. Test skincare on your inner arm 24 hours before first use, and avoid broken or irritated skin. Stop using a product if redness or itching occurs. Each product page lists its own precautions.</p>",
+            "product": ""
           }
         },
         "q5": {
           "type": "question",
           "settings": {
             "question": "How do I track my order?",
-            "answer": "<p>[NEEDS INPUT] How and when customers receive tracking.</p>"
+            "answer": "<p>[NEEDS INPUT] How and when customers receive tracking.</p>",
+            "product": ""
           }
         }
       },
@@ -170,7 +187,9 @@
       "settings": {
         "heading": "Frequently asked questions",
         "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Send us a message</a>.</p>",
-        "row_background": "#F4EEDA"
+        "email": "",
+        "two_columns": false,
+        "row_background": "#f4eeda"
       }
     },
     "services": {
@@ -207,7 +226,7 @@
         "s3"
       ],
       "settings": {
-        "icon_background": "#F4EEDA"
+        "icon_background": "#f4eeda"
       }
     },
     "newsletter": {
@@ -220,130 +239,12 @@
         "note": "You can unsubscribe at any time.",
         "background": "#151515"
       }
-    },
-    "featured": {
-      "type": "miloir-featured-product",
-      "blocks": {
-        "title": {
-          "type": "title",
-          "settings": {
-            "label": "Featured product",
-            "title": "",
-            "link": true
-          }
-        },
-        "rating": {
-          "type": "rating",
-          "settings": {}
-        },
-        "price": {
-          "type": "price",
-          "settings": {
-            "saving_text": "Save [amount]"
-          }
-        },
-        "highlights": {
-          "type": "highlights",
-          "settings": {
-            "lines": "",
-            "icon": "tick",
-            "limit": 3
-          }
-        },
-        "packs": {
-          "type": "packs",
-          "settings": {
-            "legend": "",
-            "pack_option": "Pack",
-            "default_pack": 2,
-            "best_pack": 3,
-            "best_label": "Best value",
-            "saving_text": "Save [amount]",
-            "each_text": "[price] each"
-          }
-        },
-        "buy": {
-          "type": "buy",
-          "settings": {
-            "text": "",
-            "show_price": true,
-            "show_express": true
-          }
-        },
-        "payment": {
-          "type": "payment_icons",
-          "settings": {}
-        },
-        "trust": {
-          "type": "trust",
-          "settings": {
-            "icon_1": "returns",
-            "text_1": "90-day returns on unopened items",
-            "icon_2": "secure",
-            "text_2": "Secure Shopify checkout"
-          }
-        },
-        "pairs": {
-          "type": "pairs",
-          "settings": {
-            "products": [
-              "peptide-caffeine-hydrogel-under-eye-patches",
-              "pdrn-pink-collagen-gel-toner-pads",
-              "papaya-vitamin-c-facial-cleanser"
-            ],
-            "heading": "Pairs well with",
-            "button": "Add"
-          }
-        },
-        "details": {
-          "type": "row",
-          "settings": {
-            "title": "Details",
-            "source": "details",
-            "open": false
-          }
-        },
-        "how": {
-          "type": "row",
-          "settings": {
-            "title": "How to use",
-            "source": "how_to",
-            "open": false
-          }
-        }
-      },
-      "block_order": [
-        "title",
-        "rating",
-        "price",
-        "highlights",
-        "packs",
-        "buy",
-        "payment",
-        "trust",
-        "pairs",
-        "details",
-        "how"
-      ],
-      "settings": {
-        "product": "curling-lash-mascara-panthenol",
-        "heading": "",
-        "photos_right": false,
-        "show_sticky": false,
-        "benefits_heading": "Why you will like it",
-        "how_heading": "How to use",
-        "background": "#FFFFFF",
-        "soft_color": "#F4EEDA",
-        "soft_color_2": "#ECF5E9",
-        "badge_color": "#E3F2E6"
-      }
     }
   },
   "order": [
     "hero",
     "trust",
     "bestsellers",
-    "featured",
     "promo",
     "reviews",
     "story",
