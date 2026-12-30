@@ -1,0 +1,57 @@
+{%- liquid
+  assign ready = false
+  for block in section.blocks
+    if block.settings.video != blank
+      if block.settings.product == blank or block.settings.product.id == product.id
+        assign ready = true
+      endif
+    endif
+  endfor
+-%}
+{%- if ready or request.design_mode -%}
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-pdp.css' | asset_url | stylesheet_tag }}
+<div class="mlr mlr-videos">
+  <div class="mlr__inner">
+    <div class="mlr__head"><h2 class="mlr__title">{{ section.settings.heading | escape }}</h2></div>
+    {%- unless ready -%}<p>Hidden from shoppers until you add a video.</p>{%- endunless -%}
+    <ul class="mlr-videos__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- if b.video == blank -%}{%- continue -%}{%- endif -%}
+        {%- if b.product != blank and b.product.id != product.id -%}{%- continue -%}{%- endif -%}
+        {%- assign poster = b.poster | default: b.video.preview_image -%}
+        <li class="mlr-videos__item" {{ block.shopify_attributes }}>
+          <video controls playsinline preload="none" crossorigin="anonymous" poster="{{ poster | image_url: width: 600 }}" aria-label="{{ b.name | escape }}">
+            {%- for source in b.video.sources -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endfor -%}
+            {%- if b.captions != blank -%}<track kind="captions" srclang="en" label="English" src="{{ b.captions | escape }}" default>{%- endif -%}
+          </video>
+          <p>{{ b.name | escape }}{% if b.paid %} &middot; {{ section.settings.paid_label | escape }}{% endif %}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Miloir customer videos",
+  "tag": "section",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See it in use" },
+    { "type": "text", "id": "paid_label", "label": "Paid creator note", "default": "Paid partnership" }
+  ],
+  "blocks": [
+    { "type": "video", "name": "Video", "settings": [
+      { "type": "video", "id": "video", "label": "Video", "info": "1080 x 1920 px. Real customers or disclosed paid creators only." },
+      { "type": "image_picker", "id": "poster", "label": "Cover image" },
+      { "type": "text", "id": "name", "label": "Name or description" },
+      { "type": "checkbox", "id": "paid", "label": "Paid creator", "default": false },
+      { "type": "text", "id": "captions", "label": "Caption file link", "info": "Link to a .vtt file, unless captions are already in the video." },
+      { "type": "product", "id": "product", "label": "Show only on this product" }
+    ] }
+  ],
+  "presets": [{ "name": "Miloir customer videos" }]
+}
+{% endschema %}

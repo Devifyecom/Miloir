@@ -1,0 +1,243 @@
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-pdp.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'miloir-cart.js' | asset_url }}" defer></script>
+<script src="{{ 'miloir-pdp.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = section.settings
+  assign is_packs = false
+  if product.options.size == 1 and product.options.first == s.pack_option
+    assign is_packs = true
+  endif
+-%}
+{%- capture picked -%}{% render 'miloir-current-variant', product: product, option_name: s.pack_option, position: s.default_pack %}{%- endcapture -%}
+{%- liquid
+  assign picked_id = picked | strip | plus: 0
+  assign current = product.selected_or_first_available_variant
+  for item in product.variants
+    if item.id == picked_id
+      assign current = item
+    endif
+  endfor
+  assign saving = 0
+  if current.compare_at_price > current.price
+    assign saving = current.compare_at_price | minus: current.price
+  endif
+  assign saving_money = saving | money | strip_html
+-%}
+
+{%- comment -%} Sort the product's own description into benefits, details and how-to steps. {%- endcomment -%}
+{%- assign details = '' -%}
+{%- assign how_to = '' -%}
+{%- assign benefits = '' -%}
+{%- assign parts = product.description | split: '<h3' -%}
+{%- for part in parts -%}
+  {%- if forloop.first -%}
+    {%- assign details = part -%}
+  {%- else -%}
+    {%- liquid
+      assign bits = part | split: '</h3>'
+      assign name = bits.first | split: '>' | last | strip
+      assign rest = bits.last
+      if name == s.how_heading
+        assign how_to = rest
+      else
+        if name == s.benefits_heading
+          assign benefits = rest
+        endif
+        assign details = details | append: '<h3' | append: part
+      endif
+    -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<div class="mlr mlr-pdp" style="--mlr-soft: {{ s.soft_color }}; --mlr-badge-bg: {{ s.badge_color }};" data-mlr-pdp>
+  <div class="mlr__inner mlr-pdp__grid">
+    <div class="mlr-pdp__gallery">
+      {% render 'miloir-gallery', product: product, variant: current, label: product.title %}
+    </div>
+
+    <div class="mlr-buy">
+      {%- assign review_count = product.metafields.reviews.rating_count.value | default: 0 -%}
+      {%- if review_count > 0 -%}
+        <p class="mlr-buy__rating">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>
+          <span>{{ product.metafields.reviews.rating.value.rating }} / {{ product.metafields.reviews.rating.value.scale_max }} ({{ review_count }})</span>
+        </p>
+      {%- endif -%}
+
+      <h1 class="mlr__title mlr-buy__title">{{ product.title | escape }}</h1>
+
+      <p class="mlr-buy__price mlr__price">
+        <span data-mlr-price>{{ current.price | money | strip_html }}</span>
+        <span class="mlr__sr" data-mlr-compare-label{% if saving == 0 %} hidden{% endif %}>{{ 'products.product.price.regular_price' | t }}</span>
+        <s data-mlr-compare{% if saving == 0 %} hidden{% endif %}>{% if saving > 0 %}{{ current.compare_at_price | money | strip_html }}{% endif %}</s>
+        <span class="mlr-buy__saving" data-mlr-saving{% if saving == 0 %} hidden{% endif %}>{% if saving > 0 %}{{ s.saving_text | replace: '[amount]', saving_money | escape }}{% endif %}</span>
+      </p>
+
+      {%- if benefits != blank -%}
+        <ul class="mlr-buy__benefits" role="list">
+          {%- assign benefit_items = benefits | split: '<li>' -%}
+          {%- for item in benefit_items offset: 1 limit: 3 -%}
+            <li><span>{% render 'miloir-icon', name: 'tick' %}</span><span>{{ item | split: '</li>' | first | strip_html }}</span></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- form 'product', product, id: 'miloir-product-form', class: 'mlr-buy__form', novalidate: 'novalidate', data-mlr-cart-form: 'true' -%}
+        <input type="hidden" name="id" value="{{ current.id }}"{% unless product.has_only_default_variant %} disabled{% endunless %} data-mlr-id>
+        <input type="hidden" name="quantity" value="1">
+        {%- unless product.has_only_default_variant -%}
+          {% render 'miloir-pack-cards', product: product, variant: current, is_packs: is_packs, legend: s.pack_legend, best_position: s.best_pack, best_label: s.best_label, saving_text: s.saving_text, each_text: s.each_text %}
+          <noscript>
+            <style>[data-mlr-packs] { display: none; }</style>
+            <select name="id" aria-label="{{ product.options.first | escape }}">
+              {%- for item in product.variants -%}
+                <option value="{{ item.id }}"{% if item.id == current.id %} selected{% endif %}{% unless item.available %} disabled{% endunless %}>{{ item.title | escape }} - {{ item.price | money | strip_html }}</option>
+              {%- endfor -%}
+            </select>
+          </noscript>
+        {%- endunless -%}
+        <div class="mlr-buy__cta">
+          {% render 'miloir-buy-button', variant: current, main: true %}
+          <p class="mlr__error" role="alert" data-mlr-error></p>
+          {%- if s.show_express -%}{{ form | payment_button }}{%- endif -%}
+        </div>
+      {%- endform -%}
+      <p class="mlr__sr" role="status" data-mlr-status></p>
+
+      {%- if s.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <div class="mlr-buy__cards">
+          {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="mlr-buy__trust" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.text contains '[NEEDS INPUT]' and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+            <li {{ block.shopify_attributes }}><span>{% render 'miloir-icon', name: block.settings.icon %}</span><span>{{ block.settings.text | escape }}</span></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {% render 'miloir-pairs-with', products: s.pairs, product: product, heading: s.pairs_heading, button_label: s.pairs_button %}
+
+      {%- liquid
+        assign ingredients = s.ingredients
+        assign shipping = s.shipping
+        unless request.design_mode
+          if ingredients contains '[NEEDS INPUT]'
+            assign ingredients = ''
+          endif
+          if shipping contains '[NEEDS INPUT]'
+            assign shipping = ''
+          endif
+        endunless
+      -%}
+      <div class="mlr-buy__rows" style="--mlr-row-bg: {{ s.soft_color }};">
+        {%- if details != blank -%}{% render 'miloir-accordion', title: s.details_label, content: details %}{%- endif -%}
+        {%- if how_to != blank -%}{% render 'miloir-accordion', title: s.how_label, content: how_to %}{%- endif -%}
+        {%- if ingredients != blank -%}{% render 'miloir-accordion', title: s.ingredients_label, content: ingredients %}{%- endif -%}
+        {%- if shipping != blank -%}{% render 'miloir-accordion', title: s.shipping_label, content: shipping %}{%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if s.show_sticky -%}
+    <div class="mlr-sticky" inert data-mlr-sticky>
+      <div class="mlr__inner mlr-sticky__inner">
+        {%- assign sticky_media = current.featured_media | default: product.featured_media -%}
+        {%- if sticky_media -%}
+          <img src="{{ sticky_media | image_url: width: 160 }}" width="56" height="56" alt="" loading="lazy" data-mlr-sticky-image>
+        {%- endif -%}
+        <div class="mlr-sticky__info">
+          <span class="mlr-sticky__name">{{ product.title | escape }}</span>
+          {% unless product.has_only_default_variant %}<span data-mlr-pack-name>{{ current.title | escape }}</span> &middot; {% endunless %}<span class="mlr__price" data-mlr-price>{{ current.price | money | strip_html }}</span>
+        </div>
+        {% render 'miloir-buy-button', variant: current, class: 'mlr-sticky__button' %}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <script type="application/json" data-mlr-variants>
+    {
+      "add": {{ 'products.product.add_to_cart' | t | json }},
+      "soldOut": {{ 'products.product.sold_out' | t | json }},
+      "variants": [
+        {%- for item in product.variants -%}
+          {%- liquid
+            assign item_compare = ''
+            assign item_saving = ''
+            if item.compare_at_price > item.price
+              assign item_compare = item.compare_at_price | money | strip_html
+              assign item_money = item.compare_at_price | minus: item.price | money | strip_html
+              assign item_saving = s.saving_text | replace: '[amount]', item_money
+            endif
+            assign item_image = ''
+            if item.featured_media
+              assign item_image = item.featured_media | image_url: width: 160
+            endif
+          -%}
+          {
+            "id": {{ item.id }},
+            "title": {{ item.title | json }},
+            "available": {{ item.available }},
+            "price": {{ item.price | money | strip_html | json }},
+            "compare": {{ item_compare | json }},
+            "saving": {{ item_saving | json }},
+            "media": {{ item.featured_media.id | json }},
+            "image": {{ item_image | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</div>
+{% render 'miloir-product-schema', product: product %}
+{% render 'miloir-quick-view', product: product, variant: product.selected_or_first_available_variant %}
+{% schema %}
+{
+  "name": "Miloir product",
+  "tag": "section",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "header", "content": "Packs", "info": "Cards use the product's own options, prices and compare-at prices." },
+    { "type": "text", "id": "pack_option", "label": "Option that holds packs", "info": "The two choices below apply only to products with this option name.", "default": "Pack" },
+    { "type": "range", "id": "default_pack", "label": "Preselected pack", "min": 1, "max": 5, "step": 1, "default": 2 },
+    { "type": "range", "id": "best_pack", "label": "Pack with the label", "info": "0 hides the label", "min": 0, "max": 5, "step": 1, "default": 3 },
+    { "type": "text", "id": "best_label", "label": "Label", "info": "Use Most popular only when your sales prove it.", "default": "Best value" },
+    { "type": "text", "id": "pack_legend", "label": "Heading above cards", "info": "Blank uses the option name" },
+    { "type": "text", "id": "saving_text", "label": "Saving text", "info": "[amount] becomes the live saving", "default": "Save [amount]" },
+    { "type": "text", "id": "each_text", "label": "Price per item text", "info": "[price] becomes the live price", "default": "[price] each" },
+    { "type": "header", "content": "Buying" },
+    { "type": "checkbox", "id": "show_express", "label": "Show express checkout", "default": true },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "checkbox", "id": "show_sticky", "label": "Show sticky buy bar", "default": true },
+    { "type": "header", "content": "Pairs well with" },
+    { "type": "product_list", "id": "pairs", "label": "Products", "info": "The first three that are not the current product show.", "limit": 6 },
+    { "type": "text", "id": "pairs_heading", "label": "Heading", "default": "Pairs well with" },
+    { "type": "text", "id": "pairs_button", "label": "Button", "default": "Add" },
+    { "type": "header", "content": "Description headings", "info": "These must match the headings in your product descriptions." },
+    { "type": "text", "id": "benefits_heading", "label": "Benefits heading", "default": "Why you will like it" },
+    { "type": "text", "id": "how_heading", "label": "How-to heading", "default": "How to use" },
+    { "type": "header", "content": "Rows" },
+    { "type": "text", "id": "details_label", "label": "Details row", "default": "Details" },
+    { "type": "text", "id": "how_label", "label": "How-to row", "default": "How to use" },
+    { "type": "text", "id": "ingredients_label", "label": "Ingredients row", "default": "Ingredients" },
+    { "type": "richtext", "id": "ingredients", "label": "Ingredients", "info": "Connect a product metafield so each product shows its own list." },
+    { "type": "text", "id": "shipping_label", "label": "Shipping row", "default": "Shipping and returns" },
+    { "type": "richtext", "id": "shipping", "label": "Shipping and returns" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "soft_color", "label": "Soft panels", "default": "#F4EEDA" },
+    { "type": "color", "id": "badge_color", "label": "Saving label", "default": "#E3F2E6" }
+  ],
+  "blocks": [
+    { "type": "trust", "name": "Trust icon", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "shipping", "options": [
+        { "value": "shipping", "label": "Shipping" }, { "value": "returns", "label": "Returns" }, { "value": "secure", "label": "Secure payment" }, { "value": "support", "label": "Support" }
+      ] },
+      { "type": "text", "id": "text", "label": "Text", "default": "Trust point" }
+    ] }
+  ]
+}
+{% endschema %}

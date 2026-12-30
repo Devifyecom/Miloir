@@ -1,0 +1,40 @@
+{%- comment -%}
+  Never shown on this page. The theme's own Quick add (collection pages and cart suggestions)
+  loads the product page and copies this block, so it keeps working for products on this template.
+  The class names belong to the theme and must not be renamed. Accepts: product, variant
+{%- endcomment -%}
+<div hidden>
+  <div class="wt-product">
+    <div class="wt-product__main">
+      <gallery-section><ul><li>
+        {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'wt-product__img', alt: product.featured_image.alt }}{%- endif -%}
+      </li></ul></gallery-section>
+      <div class="wt-product__info">
+        <p class="wt-product__name">{{ product.title | escape }}</p>
+        <product-form class="wt-product__add-to-cart">
+          <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
+          <form method="post" action="{{ routes.cart_add_url }}" data-type="add-to-cart-form" class="wt-product__add-to-cart_form" novalidate>
+            <input type="hidden" name="quantity" value="1">
+            {%- if product.has_only_default_variant -%}
+              <input type="hidden" name="id" value="{{ variant.id }}">
+              <p style="margin: 0 0 16px;">{{ variant.price | money }}</p>
+            {%- else -%}
+              <label style="display: block; margin-bottom: 16px;">
+                <span style="display: block; margin-bottom: 8px;">{{ product.options.first | escape }}</span>
+                <select name="id" style="width: 100%; height: 48px; padding: 0 14px; border: 1px solid #d6d6d6; border-radius: 14px; background: #fff; color: #151515; font-size: 16px;">
+                  {%- for item in product.variants -%}
+                    <option value="{{ item.id }}"{% if item.id == variant.id %} selected{% endif %}{% unless item.available %} disabled{% endunless %}>{{ item.title | escape }} - {{ item.price | money | strip_html }}</option>
+                  {%- endfor -%}
+                </select>
+              </label>
+            {%- endif -%}
+            <button type="submit" name="add" class="wt-button--full-width hero__button hero__button--primary"{% unless product.available %} disabled{% endunless %}>
+              <span>{% if product.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+            </button>
+            <div class="loading-overlay__spinner hidden"></div>
+          </form>
+        </product-form>
+      </div>
+    </div>
+  </div>
+</div>

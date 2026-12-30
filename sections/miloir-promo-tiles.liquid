@@ -1,0 +1,66 @@
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-home.css' | asset_url | stylesheet_tag }}
+{%- if section.blocks.size > 0 -%}
+<div class="mlr mlr-promo">
+  <div class="mlr__inner mlr-promo__grid">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign standin = false
+        if b.image == blank and b.product != blank
+          assign standin = true
+        endif
+        assign link = b.link | default: b.product.url
+        assign sizes = '(min-width: 750px) 33vw, 100vw'
+        if forloop.first
+          assign sizes = '(min-width: 750px) 66vw, 100vw'
+        endif
+        assign shade = b.shade | divided_by: 100.0
+      -%}
+      <div
+        class="mlr-tile mlr-tile--{{ b.text_color }}{% if forloop.first %} mlr-tile--wide{% endif %}{% if standin %} mlr-tile--standin{% endif %}"
+        style="--mlr-tile-bg: {{ b.background }}; --mlr-shade: {% if standin %}0{% else %}{{ shade }}{% endif %};"
+        {{ block.shopify_attributes }}
+      >
+        {% render 'miloir-image', image: b.image, product: b.product, sizes: sizes, class: 'mlr-tile__media' %}
+        <div class="mlr-tile__shade" aria-hidden="true"></div>
+        <div class="mlr-tile__content">
+          {%- if b.label != blank -%}<p class="mlr-tile__label">{{ b.label | escape }}</p>{%- endif -%}
+          {%- if b.heading != blank -%}<h2 class="mlr__title">{{ b.heading | escape }}</h2>{%- endif -%}
+          {%- if b.text != blank -%}<p class="mlr-tile__text">{{ b.text | escape }}</p>{%- endif -%}
+          {%- if b.button_label != blank and link != blank -%}
+            <a class="mlr__button" href="{{ link }}">{{ b.button_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Miloir promo tiles",
+  "tag": "section",
+  "max_blocks": 2,
+  "settings": [{ "type": "paragraph", "content": "The first tile is wide and the second is narrow. They stack on phones." }],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Wide tile 1800 x 1000 px. Narrow tile 1000 x 1100 px. No text in the image." },
+        { "type": "product", "id": "product", "label": "Product", "info": "Supplies the link, and the photo until an image is chosen." },
+        { "type": "url", "id": "link", "label": "Different link" },
+        { "type": "text", "id": "label", "label": "Small label" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Tile heading" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+        { "type": "select", "id": "text_color", "label": "Text color", "default": "dark", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "White" }] },
+        { "type": "range", "id": "shade", "label": "Shade behind text", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 60 },
+        { "type": "color", "id": "background", "label": "Background", "default": "#F4EEDA" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Miloir promo tiles", "blocks": [{ "type": "tile" }, { "type": "tile" }] }]
+}
+{% endschema %}

@@ -1,0 +1,35 @@
+{%- assign s = section.settings -%}
+{%- assign ready = false -%}
+{%- if shop.refund_policy.body != blank and s.text != blank -%}
+  {%- unless s.text contains '[NEEDS INPUT]' -%}{%- assign ready = true -%}{%- endunless -%}
+{%- endif -%}
+{%- if ready or request.design_mode -%}
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-pdp.css' | asset_url | stylesheet_tag }}
+<div class="mlr mlr-guarantee" style="--mlr-soft: {{ s.background }};">
+  <div class="mlr__inner mlr-guarantee__grid">
+    {% render 'miloir-image', image: s.image, product: product, sizes: '(min-width: 750px) 50vw, 100vw', class: 'mlr-guarantee__media' %}
+    <div>
+      {%- unless ready -%}<p>Hidden from shoppers until your refund policy is published and the text below is finished.</p>{%- endunless -%}
+      <h2 class="mlr__title">{{ s.heading | escape }}</h2>
+      <div class="mlr__text">{{ s.text }}{% if shop.refund_policy != blank %}<p><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a></p>{% endif %}</div>
+      {% if s.button_label != blank %}<a class="mlr__button" href="#miloir-product-form">{{ s.button_label | escape }}</a>{% endif %}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Miloir guarantee",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Appears only when a refund policy is published in Shopify and the text has no [NEEDS INPUT]." },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "1200 x 900 px" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our return promise" },
+    { "type": "richtext", "id": "text", "label": "Return terms" },
+    { "type": "text", "id": "button_label", "label": "Button", "info": "Takes shoppers back to the pack choice.", "default": "Choose your pack" },
+    { "type": "color", "id": "background", "label": "Photo background", "default": "#F4EEDA" }
+  ],
+  "presets": [{ "name": "Miloir guarantee" }]
+}
+{% endschema %}

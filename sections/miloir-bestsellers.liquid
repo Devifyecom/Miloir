@@ -1,0 +1,47 @@
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-home.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'miloir-cart.js' | asset_url }}" defer></script>
+{%- assign s = section.settings -%}
+<div class="mlr mlr-best" style="--mlr-card-bg: {{ s.card_background }}; --mlr-badge-bg: {{ s.badge_background }};">
+  <div class="mlr__inner">
+    {%- if s.heading != blank -%}
+      <div class="mlr__head"><h2 class="mlr__title">{{ s.heading | escape }}</h2></div>
+    {%- endif -%}
+    <ul class="mlr-best__grid" role="list">
+      {%- for product in s.products -%}
+        <li>
+          {% render 'miloir-product-card',
+            product: product,
+            sizes: '(min-width: 1600px) 365px, (min-width: 990px) 23vw, 46vw',
+            badge_text: s.badge_text,
+            pack_badge_text: s.pack_badge_text,
+            button_label: s.button_label,
+            choose_label: s.choose_label
+          %}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.products.count == 0 and request.design_mode -%}
+      <p>Choose products in this section's settings.</p>
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Miloir bestsellers",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop our favorites" },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 8, "info": "Names, photos and prices load live from each product." },
+    { "type": "text", "id": "button_label", "label": "Button: one option", "default": "Add to cart" },
+    { "type": "text", "id": "choose_label", "label": "Button: several options", "default": "Quick add" },
+    { "type": "header", "content": "Savings badge" },
+    { "type": "text", "id": "badge_text", "label": "Badge: one option", "info": "[percent] becomes the live saving. Shows only with a compare-at price.", "default": "Save [percent]" },
+    { "type": "text", "id": "pack_badge_text", "label": "Badge: several options", "default": "Save up to [percent]" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "badge_background", "label": "Badge", "default": "#E3F2E6" },
+    { "type": "color", "id": "card_background", "label": "Photo background", "default": "#FFFFFF" }
+  ],
+  "presets": [{ "name": "Miloir bestsellers" }]
+}
+{% endschema %}

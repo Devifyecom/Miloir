@@ -1,0 +1,63 @@
+{%- assign s = section.settings -%}
+{%- if s.only_product == blank or s.only_product.id == product.id -%}
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-pdp.css' | asset_url | stylesheet_tag }}
+{%- capture picked -%}{% render 'miloir-current-variant', product: product, option_name: s.pack_option, position: s.default_pack %}{%- endcapture -%}
+{%- liquid
+  assign picked_id = picked | strip | plus: 0
+  assign current = product.selected_or_first_available_variant
+  for item in product.variants
+    if item.id == picked_id
+      assign current = item
+    endif
+  endfor
+-%}
+<div class="mlr mlr-reasons" style="--mlr-soft: {{ s.color_1 }}; --mlr-soft-2: {{ s.color_2 }};">
+  <div class="mlr__inner">
+    <div class="mlr-reasons__list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <article class="mlr-reason" {{ block.shopify_attributes }}>
+          {% render 'miloir-image', image: b.image, product: product, sizes: '(min-width: 1200px) 600px, (min-width: 750px) 50vw, 100vw', class: 'mlr-reason__media' %}
+          <div class="mlr-reason__copy">
+            <p class="mlr-reason__number">{{ forloop.index | prepend: '0' }}{% if b.label != blank %} {{ b.label | escape }}{% endif %}</p>
+            <h3 class="mlr__title">{{ b.heading | escape }}</h3>
+            <ul class="mlr-reason__ticks" role="list">
+              {%- assign ticks = b.ticks | newline_to_br | split: '<br />' -%}
+              {%- for tick in ticks limit: 4 -%}
+                {%- assign line = tick | strip -%}
+                {%- if line != blank -%}<li>{% render 'miloir-icon', name: 'tick' %}<span>{{ line | escape }}</span></li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+            {%- if b.show_button -%}{% render 'miloir-buy-button', variant: current %}{%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Miloir reason cards",
+  "tag": "section",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "product", "id": "only_product", "label": "Show only on this product" },
+    { "type": "text", "id": "pack_option", "label": "Option that holds packs", "info": "Keep the same as in the Miloir product section.", "default": "Pack" },
+    { "type": "range", "id": "default_pack", "label": "Preselected pack", "info": "Keep the same as in the Miloir product section.", "min": 1, "max": 5, "step": 1, "default": 2 },
+    { "type": "color", "id": "color_1", "label": "Photo background 1", "default": "#F4EEDA" },
+    { "type": "color", "id": "color_2", "label": "Photo background 2", "default": "#ECF5E9" }
+  ],
+  "blocks": [
+    { "type": "card", "name": "Reason", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image", "info": "1200 x 1000 px. The product photo shows until you choose one." },
+      { "type": "text", "id": "label", "label": "Short line by the number" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Reason" },
+      { "type": "textarea", "id": "ticks", "label": "Ticks", "info": "One per line, up to four." },
+      { "type": "checkbox", "id": "show_button", "label": "Show buy button", "default": false }
+    ] }
+  ],
+  "presets": [{ "name": "Miloir reason cards", "blocks": [{ "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}

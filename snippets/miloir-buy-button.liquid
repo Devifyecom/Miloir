@@ -1,0 +1,8 @@
+{%- comment -%}
+  Submits the main product form from anywhere on the page, so the selection always matches.
+  Accepts: variant, class, main
+{%- endcomment -%}
+<button class="mlr__button {{ class }}" type="submit" name="add" form="miloir-product-form" data-mlr-buy{% if main %} data-mlr-main-button{% endif %}{% unless variant.available %} disabled{% endunless %}>
+  <span data-mlr-buy-label>{% if variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+  <span class="mlr-sticky__hide" data-mlr-buy-price{% unless variant.available %} hidden{% endunless %}>&middot; <span data-mlr-price>{{ variant.price | money | strip_html }}</span></span>
+</button>

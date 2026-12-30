@@ -1,0 +1,66 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": { "type": "miloir-pdp-main",
+      "blocks": {
+        "t1": { "type": "trust", "settings": { "icon": "shipping", "text": "[NEEDS INPUT] Shipping" } },
+        "t2": { "type": "trust", "settings": { "icon": "returns", "text": "[NEEDS INPUT] Returns" } },
+        "t3": { "type": "trust", "settings": { "icon": "secure", "text": "Secure Shopify checkout" } } },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {
+        "pack_option": "Pack", "default_pack": 2, "best_pack": 3, "best_label": "Best value", "pack_legend": "",
+        "saving_text": "Save [amount]", "each_text": "[price] each",
+        "show_express": true, "show_payment_icons": true, "show_sticky": true,
+        "pairs": ["peptide-caffeine-hydrogel-under-eye-patches", "pdrn-pink-collagen-gel-toner-pads", "papaya-vitamin-c-facial-cleanser", "curling-lash-mascara-panthenol"],
+        "pairs_heading": "Pairs well with", "pairs_button": "Add",
+        "benefits_heading": "Why you will like it", "how_heading": "How to use",
+        "details_label": "Details", "how_label": "How to use",
+        "ingredients_label": "Ingredients", "ingredients": "<p>[NEEDS INPUT] Full ingredient list from the packaging.</p>",
+        "shipping_label": "Shipping and returns", "shipping": "<p>[NEEDS INPUT] Real delivery times, shipping cost and return terms.</p>",
+        "soft_color": "#F4EEDA", "badge_color": "#E3F2E6" } },
+    "compare": { "type": "miloir-compare",
+      "blocks": {
+        "r1": { "type": "row", "settings": { "feature": "Waterproof", "tick": true, "ours": "Yes", "theirs": "Varies by formula" } },
+        "r2": { "type": "row", "settings": { "feature": "Smudge-resistant", "tick": true, "ours": "Yes", "theirs": "Varies by formula" } },
+        "r3": { "type": "row", "settings": { "feature": "Contains panthenol", "tick": true, "ours": "Yes", "theirs": "Varies by formula" } },
+        "r4": { "type": "row", "settings": { "feature": "Brush", "tick": true, "ours": "Slim, reaches small lashes", "theirs": "Shape and size vary" } },
+        "r5": { "type": "row", "settings": { "feature": "Pack choices", "tick": true, "ours": "1, 2 or 3", "theirs": "Varies by store" } } },
+      "block_order": ["r1", "r2", "r3", "r4", "r5"],
+      "settings": { "only_product": "curling-lash-mascara-panthenol", "heading": "Know what you get before you buy", "text": "<p>Mascaras differ in formula, brush and wear. Here is exactly what this one offers.</p>", "ours": "This mascara", "theirs": "Typical mascara", "soft_color": "#F4EEDA" } },
+    "intro": { "type": "miloir-reasons-intro", "settings": { "only_product": "curling-lash-mascara-panthenol", "heading": "Five reasons to try this mascara", "text": "A lifted, separated look with a slim brush that is easy to carry." } },
+    "reasons": { "type": "miloir-reason-cards",
+      "blocks": {
+        "c1": { "type": "card", "settings": { "label": "The look", "heading": "Lashes that look lifted and defined", "ticks": "Helps lashes look curled and defined\nSeparated-looking finish\nBeeswax for hold\nReady in a couple of coats", "show_button": true } },
+        "c2": { "type": "card", "settings": { "label": "The brush", "heading": "Slim enough for small lashes", "ticks": "Slim brush reaches small lashes\nWiggle from root to tip\nAdd a second coat before the first dries", "show_button": false } },
+        "c3": { "type": "card", "settings": { "label": "The wear", "heading": "Waterproof and smudge-resistant", "ticks": "Waterproof formula\nSmudge-resistant wear\nRemove with an oil-based eye makeup remover", "show_button": true } },
+        "c4": { "type": "card", "settings": { "label": "The feel", "heading": "A conditioned feel with panthenol", "ticks": "Made with panthenol\nMade with beeswax, so it is not vegan", "show_button": false } },
+        "c5": { "type": "card", "settings": { "label": "The tube", "heading": "Made for everyday bags", "ticks": "Slim blue tube\n10ml\nReplace 3 months after opening for eye hygiene", "show_button": true } } },
+      "block_order": ["c1", "c2", "c3", "c4", "c5"],
+      "settings": { "only_product": "curling-lash-mascara-panthenol", "pack_option": "Pack", "default_pack": 2, "color_1": "#F4EEDA", "color_2": "#ECF5E9" } },
+    "guarantee": { "type": "miloir-guarantee", "settings": { "heading": "Our return promise", "text": "<p>[NEEDS INPUT] Real return terms and number of days.</p>", "button_label": "Choose your pack", "background": "#F4EEDA" } },
+    "videos": { "type": "miloir-videos", "settings": { "heading": "See it in use", "paid_label": "Paid partnership" } },
+    "reviews": { "type": "miloir-reviews", "settings": { "heading": "Customer reviews" } },
+    "faq": { "type": "miloir-faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "How do I remove this mascara?", "answer": "<p>Use an oil-based eye makeup remover. The formula is waterproof.</p>", "product": "curling-lash-mascara-panthenol" } },
+        "q2": { "type": "question", "settings": { "question": "Is this mascara vegan?", "answer": "<p>No. It contains beeswax.</p>", "product": "curling-lash-mascara-panthenol" } },
+        "q3": { "type": "question", "settings": { "question": "When should I not use it?", "answer": "<p>Do not use it if you have an eye infection. Stop using it and rinse with water if irritation occurs. Do not share mascara.</p>", "product": "curling-lash-mascara-panthenol" } },
+        "q4": { "type": "question", "settings": { "question": "How long can I keep it after opening?", "answer": "<p>Replace it 3 months after opening for eye hygiene.</p>", "product": "curling-lash-mascara-panthenol" } },
+        "q5": { "type": "question", "settings": { "question": "How long does shipping take?", "answer": "<p>[NEEDS INPUT] Real processing and delivery times.</p>" } },
+        "q6": { "type": "question", "settings": { "question": "Can I return my order?", "answer": "<p>[NEEDS INPUT] Real return terms and number of days.</p>" } } },
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6"],
+      "settings": { "heading": "Frequently asked questions", "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Send us a message</a>.</p>", "two_columns": true, "row_background": "#F4EEDA" } },
+    "newsletter": { "type": "miloir-newsletter", "settings": {
+      "heading": "Beauty news from Miloir", "text": "New products and simple how-tos, sent to your inbox.",
+      "placeholder": "Your email address", "button_label": "Sign up", "note": "You can unsubscribe at any time.", "background": "#151515" } }
+  },
+  "order": ["main", "compare", "intro", "reasons", "guarantee", "videos", "reviews", "faq", "newsletter"]
+}

@@ -1,0 +1,38 @@
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-home.css' | asset_url | stylesheet_tag }}
+{%- if section.blocks.size > 0 -%}
+<div class="mlr mlr-trust" style="--mlr-bg: {{ section.settings.background }};">
+  <ul class="mlr__inner mlr-trust__list" role="list">
+    {%- for block in section.blocks -%}
+      {%- if block.settings.text != blank -%}
+        <li class="mlr-trust__item" {{ block.shopify_attributes }}>
+          {% render 'miloir-icon', name: block.settings.icon %}
+          <span>{{ block.settings.text | escape }}</span>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Miloir trust strip",
+  "tag": "section",
+  "max_blocks": 4,
+  "settings": [{ "type": "color", "id": "background", "label": "Background", "default": "#FFFFFF" }],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust point",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "tick", "options": [
+          { "value": "tick", "label": "Tick" }, { "value": "shipping", "label": "Shipping" }, { "value": "returns", "label": "Returns" },
+          { "value": "secure", "label": "Secure payment" }, { "value": "support", "label": "Support" }, { "value": "pack", "label": "Pack" }, { "value": "steps", "label": "Steps" }
+        ] },
+        { "type": "text", "id": "text", "label": "Text", "info": "Only promise what your published policies say.", "default": "Trust point" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Miloir trust strip", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}

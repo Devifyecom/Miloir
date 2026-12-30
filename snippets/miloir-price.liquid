@@ -1,0 +1,28 @@
+{%- comment -%}
+  Live price for a product card. Accepts: product
+  A crossed-out price shows only when the displayed variant has a higher compare-at price.
+{%- endcomment -%}
+{%- liquid
+  assign mlr_cheapest = product.variants | sort: 'price' | first
+  assign mlr_sale = false
+  if mlr_cheapest.compare_at_price > mlr_cheapest.price
+    assign mlr_sale = true
+  endif
+  assign mlr_money = mlr_cheapest.price | money
+-%}
+<p class="mlr__price">
+  {%- if mlr_sale -%}
+    <span class="mlr__sr">{{ 'products.product.price.sale_price' | t }}</span>
+  {%- endif -%}
+  <span{% if mlr_sale %} class="mlr__price-sale"{% endif %}>
+    {%- if product.price_varies -%}
+      {{ 'products.product.price.from_price_html' | t: price: mlr_money }}
+    {%- else -%}
+      {{ mlr_money }}
+    {%- endif -%}
+  </span>
+  {%- if mlr_sale -%}
+    <span class="mlr__sr">{{ 'products.product.price.regular_price' | t }}</span>
+    <s>{{ mlr_cheapest.compare_at_price | money }}</s>
+  {%- endif -%}
+</p>

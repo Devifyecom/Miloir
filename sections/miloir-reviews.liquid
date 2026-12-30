@@ -1,0 +1,73 @@
+{%- liquid
+  assign ready = false
+  for block in section.blocks
+    if block.type == '@app'
+      assign ready = true
+    elsif block.settings.quote != blank and block.settings.name != blank
+      if product != blank and block.settings.product != blank and block.settings.product.id != product.id
+        continue
+      endif
+      assign ready = true
+    endif
+  endfor
+-%}
+{%- if ready or request.design_mode -%}
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-home.css' | asset_url | stylesheet_tag }}
+<div class="mlr mlr-reviews">
+  <div class="mlr__inner">
+    {%- if section.settings.heading != blank -%}
+      <div class="mlr__head"><h2 class="mlr__title">{{ section.settings.heading | escape }}</h2></div>
+    {%- endif -%}
+    {%- unless ready -%}
+      <p>Hidden from shoppers until you add a genuine review or a review app block.</p>
+    {%- endunless -%}
+    <div class="mlr-reviews__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          {% render block %}
+        {%- elsif block.settings.quote != blank and block.settings.name != blank -%}
+          {%- if product != blank and block.settings.product != blank and block.settings.product.id != product.id -%}{%- continue -%}{%- endif -%}
+          <figure class="mlr-review" {{ block.shopify_attributes }}>
+            {%- if block.settings.photo != blank -%}
+              {% render 'miloir-image', image: block.settings.photo, sizes: '(min-width: 750px) 33vw, 100vw', class: 'mlr-review__photo' %}
+            {%- endif -%}
+            <div class="mlr-review__stars" role="img" aria-label="{{ block.settings.rating }} / 5">
+              {%- for i in (1..5) -%}
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"{% if i > block.settings.rating %} class="is-empty"{% endif %}><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>
+              {%- endfor -%}
+            </div>
+            <blockquote>{{ block.settings.quote | escape }}</blockquote>
+            <figcaption><p class="mlr-review__by">{{ block.settings.name | escape }}{% if block.settings.product != blank %}, {{ block.settings.product.title | escape }}{% endif %}</p></figcaption>
+          </figure>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Miloir reviews",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What customers say" },
+    { "type": "paragraph", "content": "Add only genuine customer reviews. The section stays hidden while empty." }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "review",
+      "name": "Customer review",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Rating given", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "quote", "label": "Review" },
+        { "type": "text", "id": "name", "label": "Customer name" },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "image_picker", "id": "photo", "label": "Customer photo" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Miloir reviews" }]
+}
+{% endschema %}

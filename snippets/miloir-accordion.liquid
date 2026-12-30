@@ -1,0 +1,5 @@
+{%- comment -%} One closed row. Accepts: title, content, attributes {%- endcomment -%}
+<details class="mlr__row" {{ attributes }}>
+  <summary><span>{{ title | escape }}</span><span class="mlr__plus" aria-hidden="true"></span></summary>
+  <div class="mlr__row-body mlr__text">{{ content }}</div>
+</details>

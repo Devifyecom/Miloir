@@ -1,0 +1,140 @@
+/* Miloir product page. */
+.mlr.mlr-pdp { padding-top: 16px; }
+.mlr-pdp__grid { display: grid; gap: 24px; }
+.mlr-pdp__grid > * { min-width: 0; }
+
+/* Gallery */
+.mlr-gallery__track { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border: 1px solid var(--mlr-line); border-radius: var(--mlr-radius); background: #fff; }
+.mlr-gallery__track::-webkit-scrollbar { display: none; }
+.mlr-gallery__slide { flex: 0 0 100%; aspect-ratio: 1; scroll-snap-align: center; }
+.mlr-gallery__slide > * { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; }
+.mlr-gallery__thumbs { display: flex; gap: 10px; margin-top: 10px; padding: 3px; overflow-x: auto; scrollbar-width: none; }
+.mlr button.mlr-gallery__thumb { flex: 0 0 68px; height: 68px; padding: 0; border: 1px solid var(--mlr-line); border-radius: 10px; background: #fff; overflow: hidden; cursor: pointer; }
+.mlr button.mlr-gallery__thumb[aria-current='true'] { border-color: #151515; box-shadow: 0 0 0 1px #151515; }
+.mlr-gallery__thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Buying panel */
+.mlr-buy { display: flex; flex-direction: column; gap: 20px; }
+.mlr .mlr-buy__title { font-size: 26px; }
+.mlr-buy__rating { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.mlr-buy__rating svg { width: 18px; height: 18px; color: var(--color-star-rating, #fcc97e); }
+.mlr-buy__price { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 20px; line-height: 1.3; }
+.mlr-buy__price s { margin: 0; font-size: 17px; }
+.mlr-buy__saving,
+.mlr-pack__label { padding: 4px 10px; border-radius: 20px; background: var(--mlr-badge-bg, #e3f2e6); color: #151515; font-family: var(--font-base); font-size: 13px; line-height: 1.4; font-weight: 500; }
+.mlr-buy__benefits { display: grid; gap: 10px; }
+.mlr-buy__benefits li { display: flex; align-items: center; gap: 12px; }
+.mlr-buy__benefits span:first-child { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--mlr-soft, #f4eeda); color: var(--mlr-accent); }
+.mlr-buy__benefits .mlr__icon { width: 17px; height: 17px; }
+.mlr-packs { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.mlr-packs legend { margin-bottom: 10px; padding: 0; font-weight: 500; }
+.mlr-pack { position: relative; display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 4px 14px; min-height: 64px; padding: 12px 16px; border: 1px solid var(--mlr-line); border-radius: var(--mlr-radius); cursor: pointer; }
+.mlr-pack:has(input:checked) { border-color: #151515; box-shadow: inset 0 0 0 1px #151515; background: var(--mlr-soft, #f4eeda); }
+.mlr-pack:has(input:focus-visible) { outline: 2px solid var(--mlr-accent); outline-offset: 3px; }
+.mlr-pack:has(input:disabled) { opacity: 0.55; cursor: not-allowed; }
+.mlr-pack input { width: 20px; height: 20px; margin: 0; accent-color: #151515; }
+.mlr-pack__name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 500; }
+.mlr-pack__label { background: #151515; color: #fff; }
+.mlr-pack small { display: block; font-size: 14px; font-weight: 400; }
+.mlr-pack__price { text-align: end; }
+.mlr-pack__price s { display: block; margin: 0; font-size: 14px; }
+.mlr-pack:has(input:checked) s { color: #5c5c5c; }
+.mlr-buy__form { display: grid; gap: 16px; }
+.mlr-buy__form > noscript select { width: 100%; height: 48px; font-size: 16px; }
+.mlr-buy__cta { display: grid; gap: 10px; }
+.mlr .mlr-buy__cta button.mlr__button { width: 100%; min-height: 54px; }
+.mlr-buy__cta .shopify-payment-button__button { min-height: 50px; border-radius: var(--border-radius-button, 30px); overflow: hidden; }
+.mlr button.shopify-payment-button__button--unbranded,
+.mlr button.shopify-payment-button__button--unbranded:hover:not([disabled]) { border: 1px solid #151515; background: #fff; color: #151515; font-family: var(--font-button); font-size: 13px; }
+.mlr button.shopify-payment-button__more-options { background: none; color: #151515; font-size: 14px; }
+.mlr-buy__cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.mlr-buy__cards svg { width: 38px; height: 24px; }
+.mlr-buy__trust { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; text-align: center; font-size: 14px; line-height: 1.35; }
+.mlr-buy__trust li { display: grid; justify-items: center; align-content: start; gap: 8px; }
+.mlr-buy__trust span:first-child { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--mlr-soft, #f4eeda); color: var(--mlr-accent); }
+.mlr .mlr-pairs__title { margin: 0 0 12px; font-size: 19px; }
+.mlr-pairs__list { display: grid; gap: 10px; }
+.mlr-pairs__item { display: grid; grid-template-columns: 68px 1fr auto; align-items: center; gap: 12px; padding: 8px; border: 1px solid var(--mlr-line); border-radius: var(--mlr-radius); }
+.mlr-pairs__item img { display: block; width: 68px; height: 68px; object-fit: contain; }
+.mlr-pairs__item a { color: inherit; font-size: 15px; font-weight: 500; line-height: 1.3; }
+.mlr-pairs__item p { font-size: 14px; }
+.mlr .mlr-pairs button.mlr-pairs__add { min-height: 44px; padding: 10px 18px; letter-spacing: 1.5px; }
+
+/* Sticky buy bar */
+.mlr-sticky { position: fixed; inset: auto 0 0; z-index: 40; padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--mlr-line); background: #fff; transform: translateY(105%); visibility: hidden; transition: transform 0.25s ease, visibility 0.25s; }
+.mlr-sticky.is-visible { transform: none; visibility: visible; }
+.mlr-sticky__inner { display: flex; align-items: center; gap: 12px; }
+.mlr-sticky img { display: block; width: 48px; height: 48px; object-fit: contain; flex: none; }
+.mlr-sticky__info { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; }
+.mlr-sticky__name { display: block; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.mlr .mlr-sticky button.mlr-sticky__button { min-height: 46px; padding: 10px 20px; letter-spacing: 1.5px; }
+
+/* Comparison */
+.mlr-compare__grid { display: grid; gap: 24px; align-items: center; }
+.mlr-compare__copy .mlr__text { margin-top: 12px; }
+.mlr-compare table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--mlr-line); border-radius: var(--mlr-radius); overflow: hidden; font-size: 15px; line-height: 1.4; }
+.mlr-compare th,
+.mlr-compare td { padding: 14px 12px; border-top: 1px solid var(--mlr-line); text-align: center; font-weight: 400; }
+.mlr-compare thead th { border-top: 0; font-weight: 500; }
+.mlr-compare tbody th { width: 40%; text-align: start; font-weight: 500; }
+.mlr-compare .is-ours { background: var(--mlr-soft, #f4eeda); }
+.mlr-compare .mlr__icon { display: inline-block; margin-bottom: 2px; color: var(--mlr-accent); }
+.mlr-compare td span { display: block; }
+
+/* Reasons */
+.mlr.mlr-intro { padding-bottom: 0; }
+.mlr-intro .mlr__head { margin-bottom: 0; }
+.mlr.mlr-reasons { padding-top: 28px; }
+.mlr-reasons__list { display: grid; gap: 20px; max-width: 1200px; margin-inline: auto; }
+.mlr-reason { display: grid; border: 1px solid var(--mlr-line); border-radius: var(--mlr-radius); overflow: hidden; }
+.mlr-reason__media { aspect-ratio: 4 / 3; background: var(--mlr-soft, #f4eeda); }
+.mlr-reason:nth-child(even) .mlr-reason__media { background: var(--mlr-soft-2, #ecf5e9); }
+.mlr-reason__copy { padding: 24px 20px 28px; }
+.mlr .mlr-reason__number { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 14px; }
+.mlr-reason__number::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+.mlr-reason__ticks { display: grid; gap: 10px; margin-top: 16px; }
+.mlr-reason__ticks li { display: flex; gap: 10px; }
+.mlr-reason__ticks .mlr__icon { width: 20px; height: 20px; margin-top: 2px; color: var(--mlr-accent); }
+.mlr-reason__copy .mlr__button { margin-top: 22px; }
+
+/* Guarantee and videos */
+.mlr-guarantee__grid { display: grid; gap: 24px; align-items: center; }
+.mlr-guarantee__media { aspect-ratio: 4 / 3; border-radius: var(--mlr-radius); background: var(--mlr-soft, #f4eeda); }
+.mlr-guarantee .mlr__text { margin-top: 12px; }
+.mlr-guarantee .mlr__button { margin-top: 22px; }
+.mlr-videos__list { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.mlr-videos__item { flex: 0 0 66%; scroll-snap-align: start; }
+.mlr-videos__item video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: var(--mlr-radius); background: #151515; object-fit: cover; }
+.mlr .mlr-videos__item p { margin-top: 8px; font-size: 14px; }
+
+@media (min-width: 750px) {
+  .mlr-reason { grid-template-columns: 1fr 1fr; align-items: center; }
+  .mlr-reason:nth-child(even) .mlr-reason__media { order: 2; }
+  .mlr-reason__media { height: 100%; min-height: 380px; aspect-ratio: auto; }
+  .mlr-reason__copy { padding: 32px clamp(28px, 5vw, 72px); }
+  .mlr-guarantee__grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .mlr-sticky img { width: 56px; height: 56px; }
+}
+@media (min-width: 990px) {
+  .mlr.mlr-pdp { padding-top: 32px; }
+  .mlr-pdp__grid { grid-template-columns: 57fr 37fr; gap: 6%; align-items: start; }
+  /* Stays in view while the panel scrolls. On short screens it sticks by its bottom edge. */
+  .mlr-pdp__gallery { position: sticky; top: min(96px, calc(100vh - (min(100vw, 1600px) - 80px) * 0.57 - 116px)); }
+
+  .mlr-gallery__thumbs { margin-top: 12px; }
+  .mlr .mlr-buy__title { font-size: 30px; }
+  .mlr-buy__price { font-size: 22px; }
+  .mlr-compare__grid { grid-template-columns: 5fr 7fr; gap: 64px; }
+  .mlr-compare th,
+  .mlr-compare td { padding: 18px 20px; }
+  .mlr-videos__list { overflow: visible; }
+  .mlr-videos__item { flex: 1 1 0; }
+}
+@media (max-width: 749px) {
+  .mlr-reason__media { aspect-ratio: 1; max-height: 340px; width: 100%; }
+  .mlr button.mlr-sticky__button .mlr-sticky__hide { display: none; }
+}
+
+/* Keyboard and touch: larger product links, and the sticky bar never hides the focused item. */
+.mlr-pairs__item a { display: flex; align-items: center; min-height: 44px; }
+html:has(.mlr-sticky.is-visible) { scroll-padding-bottom: 100px; }

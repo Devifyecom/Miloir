@@ -1,0 +1,12 @@
+{%- comment -%} Miloir line icons. Accepts: name {%- endcomment -%}
+<svg class="mlr__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'shipping' -%}<path d="M2.5 6.5h11v10h-11zM13.5 10h4l3.5 3.5v3h-7.5z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>
+    {%- when 'support' -%}<path d="M4 5h16v11H11l-4.5 3.5V16H4z"/><path d="M8 9h8M8 12h5"/>
+    {%- when 'secure' -%}<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7M12 14.2v2"/>
+    {%- when 'returns' -%}<path d="M4.5 9.5h10a5 5 0 0 1 0 10H8"/><path d="M8 5.5l-4 4 4 4"/>
+    {%- when 'pack' -%}<path d="M12 3.5l8 4v9l-8 4-8-4v-9z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/>
+    {%- when 'steps' -%}<path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10"/><path d="M4 6.5l1 1 1.7-2M4 12l1 1 1.7-2M4 17.5l1 1 1.7-2"/>
+    {%- else -%}<path d="M5 12.5l4.5 4.5L19 7.5"/>
+  {%- endcase -%}
+</svg>

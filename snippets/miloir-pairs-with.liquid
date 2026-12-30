@@ -1,0 +1,30 @@
+{%- comment -%} Accepts: products, product, heading, button_label. Shows up to three other products. {%- endcomment -%}
+{%- assign shown = 0 -%}
+{%- capture items -%}
+  {%- for pair in products -%}
+    {%- if pair.id == product.id or pair.available == false or shown == 3 -%}{%- continue -%}{%- endif -%}
+    {%- assign shown = shown | plus: 1 -%}
+    {%- assign pick = pair.selected_or_first_available_variant -%}
+    <li>
+      <form class="mlr-pairs__form" action="{{ routes.cart_add_url }}" method="post" data-mlr-cart-form>
+        <input type="hidden" name="id" value="{{ pick.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <div class="mlr-pairs__item">
+          {{ pair.featured_image | image_url: width: 204 | image_tag: loading: 'lazy', widths: '68, 136, 204', sizes: '68px', alt: pair.featured_image.alt }}
+          <div>
+            <a href="{{ pair.url }}">{{ pair.title | escape }}</a>
+            <p>{% unless pair.has_only_default_variant %}{{ pick.title | escape }} &middot; {% endunless %}<span class="mlr__price">{{ pick.price | money }}</span></p>
+          </div>
+          <button class="mlr__button mlr-pairs__add" type="submit">{{ button_label | escape }}<span class="mlr__sr">: {{ pair.title | escape }}</span></button>
+        </div>
+        <p class="mlr__error" role="alert" data-mlr-error></p>
+      </form>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+  <div class="mlr-pairs">
+    <h2 class="mlr__title mlr-pairs__title">{{ heading | escape }}</h2>
+    <ul class="mlr-pairs__list" role="list">{{ items }}</ul>
+  </div>
+{%- endif -%}

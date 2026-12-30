@@ -1,0 +1,60 @@
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign shown = 0
+  for block in section.blocks
+    if block.settings.product != blank and product != blank and block.settings.product.id != product.id
+      continue
+    endif
+    if block.settings.answer contains '[NEEDS INPUT]'
+      continue
+    endif
+    if block.settings.question != blank
+      assign shown = shown | plus: 1
+    endif
+  endfor
+-%}
+{%- if shown > 0 or request.design_mode -%}
+<div class="mlr mlr-faq" style="--mlr-row-bg: {{ s.row_background }};">
+  <div class="mlr__inner{% unless s.two_columns %} mlr__inner--narrow{% endunless %}">
+    <div class="mlr__head mlr__head--center">
+      {%- if s.heading != blank -%}<h2 class="mlr__title">{{ s.heading | escape }}</h2>{%- endif -%}
+      <div class="mlr__text">
+        {{ s.text }}
+        {%- if s.email != blank -%}<p><a href="mailto:{{ s.email | escape }}">{{ s.email | escape }}</a></p>{%- endif -%}
+      </div>
+    </div>
+    <div class="mlr-faq__rows{% if s.two_columns %} mlr-faq__rows--two{% endif %}">
+    {%- for block in section.blocks -%}
+      {%- if block.settings.product != blank and product != blank and block.settings.product.id != product.id -%}{%- continue -%}{%- endif -%}
+      {%- if block.settings.answer contains '[NEEDS INPUT]' and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+      {%- if block.settings.question != blank -%}
+        {%- capture attributes -%}{{ block.shopify_attributes }}{%- endcapture -%}
+        {% render 'miloir-accordion', title: block.settings.question, content: block.settings.answer, attributes: attributes %}
+      {%- endif -%}
+    {%- endfor -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Miloir FAQ",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions" },
+    { "type": "richtext", "id": "text", "label": "Support line" },
+    { "type": "text", "id": "email", "label": "Support email" },
+    { "type": "checkbox", "id": "two_columns", "label": "Two columns on desktop", "default": false },
+    { "type": "color", "id": "row_background", "label": "Row color", "default": "#F4EEDA" }
+  ],
+  "blocks": [
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+      { "type": "richtext", "id": "answer", "label": "Answer" },
+      { "type": "product", "id": "product", "label": "Show only on this product", "info": "Used on product pages. Blank shows it on every product." }
+    ] }
+  ],
+  "presets": [{ "name": "Miloir FAQ", "blocks": [{ "type": "question" }, { "type": "question" }] }]
+}
+{% endschema %}

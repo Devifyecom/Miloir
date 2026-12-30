@@ -1,0 +1,62 @@
+{%- comment -%}
+  Accepts: product, sizes, badge_text, pack_badge_text, button_label, choose_label
+  Badge text uses [percent] for the live saving.
+{%- endcomment -%}
+{%- liquid
+  assign mlr_best = 0
+  for variant in product.variants
+    if variant.compare_at_price > variant.price
+      assign mlr_saved = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price
+      if mlr_saved > mlr_best
+        assign mlr_best = mlr_saved
+      endif
+    endif
+  endfor
+  assign mlr_badge = badge_text
+  if product.variants.size > 1
+    assign mlr_badge = pack_badge_text
+  endif
+-%}
+<article class="mlr-card">
+  <div class="mlr-card__media">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '180, 240, 360, 480, 640, 800, 1000', sizes: sizes, alt: product.featured_image.alt }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {%- endif -%}
+    {%- if mlr_best > 0 and mlr_badge != blank -%}
+      {%- assign mlr_percent = mlr_best | append: '%' -%}
+      <span class="mlr-card__badge">{{ mlr_badge | replace: '[percent]', mlr_percent | escape }}</span>
+    {%- endif -%}
+  </div>
+  <h3 class="mlr-card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+  {% render 'miloir-price', product: product %}
+  <div class="mlr-card__buy">
+    <form action="{{ routes.cart_add_url }}" method="post" data-mlr-cart-form>
+      <input type="hidden" name="quantity" value="1">
+      {%- if product.available == false -%}
+        <button class="mlr__button" type="submit" disabled>{{ 'products.product.sold_out' | t }}</button>
+      {%- elsif product.has_only_default_variant -%}
+        <button class="mlr__button" type="submit" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          {{ button_label | escape }}<span class="mlr__sr">: {{ product.title | escape }}</span>
+        </button>
+        <p class="mlr__error" role="alert" data-mlr-error></p>
+      {%- else -%}
+        <details class="mlr-card__packs">
+          <summary class="mlr__button">{{ choose_label | escape }}<span class="mlr__sr">: {{ product.title | escape }}</span></summary>
+          <div class="mlr-card__options">
+            {%- for variant in product.variants -%}
+              <button class="mlr-card__option" type="submit" name="id" value="{{ variant.id }}"{% unless variant.available %} disabled{% endunless %}>
+                <span><span class="mlr__sr">{{ button_label | escape }}: </span>{{ variant.title | escape }}</span>
+                <span class="mlr__price">
+                  {%- if variant.available -%}{{ variant.price | money }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+                </span>
+              </button>
+            {%- endfor -%}
+            <p class="mlr__error" role="alert" data-mlr-error></p>
+          </div>
+        </details>
+      {%- endif -%}
+    </form>
+  </div>
+</article>

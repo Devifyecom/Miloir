@@ -1,0 +1,49 @@
+{%- comment -%}
+  Radio cards built from the product's own variants.
+  Accepts: product, variant, is_packs, legend, best_position, best_label, saving_text, each_text
+{%- endcomment -%}
+<fieldset class="mlr-packs" data-mlr-packs>
+  <legend>{{ legend | default: product.options.first | escape }}</legend>
+  {%- for item in product.variants -%}
+    {%- liquid
+      assign count = 0
+      if is_packs
+        assign count = item.title | split: ' ' | first | plus: 0
+      endif
+      assign saving = 0
+      if item.compare_at_price > item.price
+        assign saving = item.compare_at_price | minus: item.price
+      endif
+    -%}
+    <label class="mlr-pack">
+      <input type="radio" name="mlr-pack" value="{{ item.id }}" data-mlr-pack{% if item.id == variant.id %} checked{% endif %}{% unless item.available %} disabled{% endunless %}>
+      <span>
+        <span class="mlr-pack__name">
+          {{ item.title | escape }}
+          {%- if is_packs and forloop.index == best_position and best_label != blank -%}
+            <span class="mlr-pack__label">{{ best_label | escape }}</span>
+          {%- endif -%}
+        </span>
+        {%- if item.available == false -%}
+          <small>{{ 'products.product.sold_out' | t }}</small>
+        {%- elsif count > 1 or saving > 0 -%}
+          <small>
+            {%- if count > 1 -%}
+              {%- assign rounded = item.price | times: 1.0 | divided_by: count | round | money | strip_html -%}
+              {{ each_text | replace: '[price]', rounded | escape }}
+            {%- endif -%}
+            {%- if count > 1 and saving > 0 %} &middot; {% endif -%}
+            {%- if saving > 0 -%}
+              {%- assign saving_money = saving | money | strip_html -%}
+              {{ saving_text | replace: '[amount]', saving_money | escape }}
+            {%- endif -%}
+          </small>
+        {%- endif -%}
+      </span>
+      <span class="mlr-pack__price mlr__price">
+        {{ item.price | money }}
+        {%- if saving > 0 -%}<s><span class="mlr__sr">{{ 'products.product.price.regular_price' | t }} </span>{{ item.compare_at_price | money }}</s>{%- endif -%}
+      </span>
+    </label>
+  {%- endfor -%}
+</fieldset>
