@@ -115,6 +115,7 @@
         "row_tQJMYt",
         "row_WPX6ET"
       ],
+      "disabled": true,
       "name": "Miloir featured product",
       "settings": {
         "product": "pdrn-pink-collagen-multi-balm-stick",
@@ -124,10 +125,10 @@
         "show_sticky": false,
         "benefits_heading": "Why you will like it",
         "how_heading": "How to use",
-        "background": "#FFFFFF",
-        "soft_color": "#F4EEDA",
-        "soft_color_2": "#ECF5E9",
-        "badge_color": "#E3F2E6"
+        "background": "#ffffff",
+        "soft_color": "#f4eeda",
+        "soft_color_2": "#ecf5e9",
+        "badge_color": "#e3f2e6"
       }
     },
     "main": {
@@ -160,7 +161,6 @@
         "t2",
         "t3"
       ],
-      "disabled": true,
       "settings": {
         "pack_option": "Pack",
         "default_pack": 2,
