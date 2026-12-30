@@ -177,7 +177,7 @@
           "type": "question",
           "settings": {
             "question": "How long does shipping take?",
-            "answer": "<p>[NEEDS INPUT] Real processing and delivery times, and the free shipping threshold.</p>",
+            "answer": "<p>XYZ &nbsp;Real processing and delivery times, and the free shipping threshold.</p>",
             "product": ""
           }
         },
