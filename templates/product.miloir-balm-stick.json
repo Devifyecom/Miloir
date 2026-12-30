@@ -1,5 +1,135 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
+    "miloir_featured_product_L4CfRf": {
+      "type": "miloir-featured-product",
+      "blocks": {
+        "title_zCfeUa": {
+          "type": "title",
+          "settings": {
+            "label": "",
+            "title": "",
+            "link": true
+          }
+        },
+        "rating_mCMY4Y": {
+          "type": "rating",
+          "settings": {}
+        },
+        "price_4CGHRY": {
+          "type": "price",
+          "settings": {
+            "saving_text": "Save [amount]"
+          }
+        },
+        "highlights_wFfWzC": {
+          "type": "highlights",
+          "settings": {
+            "lines": "",
+            "icon": "tick",
+            "limit": 3
+          }
+        },
+        "packs_tzxfan": {
+          "type": "packs",
+          "settings": {
+            "legend": "",
+            "pack_option": "Pack",
+            "default_pack": 2,
+            "best_pack": 3,
+            "best_label": "Best value",
+            "saving_text": "Save [amount]",
+            "each_text": "[price] each"
+          }
+        },
+        "buy_qGndUW": {
+          "type": "buy",
+          "settings": {
+            "text": "",
+            "show_price": true,
+            "show_express": true
+          }
+        },
+        "payment_icons_EmqNHM": {
+          "type": "payment_icons",
+          "settings": {}
+        },
+        "trust_X3HAAQ": {
+          "type": "trust",
+          "settings": {
+            "icon_1": "secure",
+            "text_1": "Secure Shopify checkout",
+            "icon_2": "returns",
+            "text_2": "",
+            "icon_3": "shipping",
+            "text_3": "",
+            "icon_4": "support",
+            "text_4": ""
+          }
+        },
+        "pairs_Mqxp7e": {
+          "type": "pairs",
+          "settings": {
+            "products": [],
+            "heading": "Pairs well with",
+            "button": "Add"
+          }
+        },
+        "row_tQJMYt": {
+          "type": "row",
+          "settings": {
+            "title": "Details",
+            "source": "details",
+            "content": "",
+            "open": false
+          }
+        },
+        "row_WPX6ET": {
+          "type": "row",
+          "settings": {
+            "title": "How to use",
+            "source": "how_to",
+            "content": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "title_zCfeUa",
+        "rating_mCMY4Y",
+        "price_4CGHRY",
+        "highlights_wFfWzC",
+        "packs_tzxfan",
+        "buy_qGndUW",
+        "payment_icons_EmqNHM",
+        "trust_X3HAAQ",
+        "pairs_Mqxp7e",
+        "row_tQJMYt",
+        "row_WPX6ET"
+      ],
+      "name": "Miloir featured product",
+      "settings": {
+        "product": "",
+        "heading": "",
+        "text": "",
+        "photos_right": false,
+        "show_sticky": false,
+        "benefits_heading": "Why you will like it",
+        "how_heading": "How to use",
+        "background": "#FFFFFF",
+        "soft_color": "#F4EEDA",
+        "soft_color_2": "#ECF5E9",
+        "badge_color": "#E3F2E6"
+      }
+    },
     "main": {
       "type": "miloir-pdp-main",
       "blocks": {
@@ -30,6 +160,7 @@
         "t2",
         "t3"
       ],
+      "disabled": true,
       "settings": {
         "pack_option": "Pack",
         "default_pack": 2,
@@ -56,7 +187,7 @@
         "ingredients": "<p>[NEEDS INPUT] Full ingredient list from the packaging.</p>",
         "shipping_label": "Shipping and returns",
         "shipping": "<p>[NEEDS INPUT] Real delivery times, shipping cost and return terms.</p>",
-        "soft_color": "#FDE8F0",
+        "soft_color": "#fde8f0",
         "badge_color": "#e3f2e6"
       }
     },
@@ -103,19 +234,21 @@
         "b4"
       ],
       "settings": {
+        "only_product": "",
         "heading": "Why you will like it",
         "text": "A pocket-size balm for dry spots, wherever you are.",
-        "soft_color": "#FDE8F0",
-        "soft_color_2": "#FCF4F7",
         "photo": 2,
         "zoom": 110,
         "focus_x": 50,
-        "focus_y": 50
+        "focus_y": 50,
+        "soft_color": "#fde8f0",
+        "soft_color_2": "#fcf4f7"
       }
     },
     "spot1": {
       "type": "miloir-spotlight",
       "settings": {
+        "only_product": "",
         "heading": "One stick for face, eyes and neck",
         "text": "<p>Swipe it over the face, eye area, neck or smile lines whenever skin feels dry.</p>",
         "ticks": "Face and eye area\nNeck and smile lines\nReapply during the day",
@@ -123,11 +256,11 @@
         "show_button": true,
         "pack_option": "Pack",
         "default_pack": 2,
-        "soft_color": "#FDE8F0",
         "photo": 1,
         "zoom": 80,
         "focus_x": 50,
-        "focus_y": 50
+        "focus_y": 50,
+        "soft_color": "#fde8f0"
       }
     },
     "steps": {
@@ -169,14 +302,16 @@
         "s4"
       ],
       "settings": {
+        "only_product": "",
         "heading": "How to use",
         "text": "",
-        "soft_color_2": "#FCF4F7"
+        "soft_color_2": "#fcf4f7"
       }
     },
     "spot2": {
       "type": "miloir-spotlight",
       "settings": {
+        "only_product": "",
         "heading": "Small enough to go everywhere",
         "text": "<p>A twist-up stick that fits in a pocket, makeup bag or carry-on.</p>",
         "ticks": "10g / 0.35 oz per stick\nFeatured ingredients on pack: PDRN and collagen\nAvailable as 1, 2 or 3 sticks",
@@ -184,11 +319,11 @@
         "show_button": false,
         "pack_option": "Pack",
         "default_pack": 2,
-        "soft_color": "#FDE8F0",
         "photo": 2,
         "zoom": 170,
         "focus_x": 52,
-        "focus_y": 34
+        "focus_y": 34,
+        "soft_color": "#fde8f0"
       }
     },
     "compare": {
@@ -238,11 +373,12 @@
         "r4"
       ],
       "settings": {
+        "only_product": "",
         "heading": "Know what you get before you buy",
         "text": "<p>Balms differ in format and finish. Here is what this one offers.</p>",
         "ours": "This balm",
         "theirs": "Typical balm",
-        "soft_color": "#FDE8F0"
+        "soft_color": "#fde8f0"
       }
     },
     "facts": {
@@ -276,10 +412,11 @@
         "f3"
       ],
       "settings": {
+        "only_product": "",
         "heading": "The details",
         "care_heading": "Good to know",
         "care": "PDRN is commonly sourced from fish. Do not use if you have a fish allergy.\nFor external use only.\nPatch test on your inner arm 24 hours before first use.\nAvoid broken or irritated skin, and stop using it if redness or itching occurs.",
-        "soft_color": "#FDE8F0"
+        "soft_color": "#fde8f0"
       }
     },
     "guarantee": {
@@ -288,7 +425,7 @@
         "heading": "Our return promise",
         "text": "<p>Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect.</p>",
         "button_label": "Choose your pack",
-        "background": "#FDE8F0"
+        "background": "#fde8f0"
       }
     },
     "related": {
@@ -305,8 +442,8 @@
         "choose_label": "Quick add",
         "badge_text": "Save [percent]",
         "pack_badge_text": "Save up to [percent]",
-        "badge_background": "#E3F2E6",
-        "card_background": "#FFFFFF"
+        "badge_background": "#e3f2e6",
+        "card_background": "#ffffff"
       }
     },
     "videos": {
@@ -329,42 +466,48 @@
           "type": "question",
           "settings": {
             "question": "Can I wear makeup with it?",
-            "answer": "<p>Yes. It glides on over bare skin or under light makeup.</p>"
+            "answer": "<p>Yes. It glides on over bare skin or under light makeup.</p>",
+            "product": ""
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "Is it safe if I have a fish allergy?",
-            "answer": "<p>No. PDRN is commonly sourced from fish. Do not use it if you have a fish allergy.</p>"
+            "answer": "<p>No. PDRN is commonly sourced from fish. Do not use it if you have a fish allergy.</p>",
+            "product": ""
           }
         },
         "q3": {
           "type": "question",
           "settings": {
             "question": "Where can I use it?",
-            "answer": "<p>On dry areas of the face, eye area, neck and smile lines.</p>"
+            "answer": "<p>On dry areas of the face, eye area, neck and smile lines.</p>",
+            "product": ""
           }
         },
         "q4": {
           "type": "question",
           "settings": {
             "question": "How long does it last after opening?",
-            "answer": "<p>It is best used within 12 months of opening.</p>"
+            "answer": "<p>It is best used within 12 months of opening.</p>",
+            "product": ""
           }
         },
         "q5": {
           "type": "question",
           "settings": {
             "question": "How long does shipping take?",
-            "answer": "<p>[NEEDS INPUT] Real processing and delivery times.</p>"
+            "answer": "<p>[NEEDS INPUT] Real processing and delivery times.</p>",
+            "product": ""
           }
         },
         "q6": {
           "type": "question",
           "settings": {
             "question": "Can I return my order?",
-            "answer": "<p>Yes. Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>"
+            "answer": "<p>Yes. Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>",
+            "product": ""
           }
         }
       },
@@ -381,7 +524,7 @@
         "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Send us a message</a>.</p>",
         "email": "",
         "two_columns": true,
-        "row_background": "#FDE8F0"
+        "row_background": "#fde8f0"
       }
     },
     "newsletter": {
@@ -397,6 +540,7 @@
     }
   },
   "order": [
+    "miloir_featured_product_L4CfRf",
     "main",
     "benefits",
     "spot1",
