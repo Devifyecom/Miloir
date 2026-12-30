@@ -135,7 +135,7 @@
           "type": "question",
           "settings": {
             "question": "Can I return my order?",
-            "answer": "<p>[NEEDS INPUT] Real return terms and number of days.</p>"
+            "answer": "<p>Yes. Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>"
           }
         },
         "q3": {
