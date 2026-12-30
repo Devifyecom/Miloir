@@ -1,141 +1,133 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "featured_product_kiHwyF": {
-      "type": "featured-product",
+    "miloir_featured_product_cjYbQY": {
+      "type": "miloir-featured-product",
       "blocks": {
-        "title_kFhCCc": {
+        "title_eyJ9pP": {
           "type": "title",
           "settings": {
-            "brand": "",
-            "enable_vendor_link": false,
-            "size_text": 140,
-            "size_text_mobile": 100
+            "label": "",
+            "title": "",
+            "link": true
           }
         },
-        "price_wxL8gh": {
+        "rating_JMn9En": {
+          "type": "rating",
+          "settings": {}
+        },
+        "price_WRpdQL": {
           "type": "price",
           "settings": {
-            "show_tax_included": true,
-            "show_shipping_policy": true,
-            "size_text": 140,
-            "size_text_mobile": 100
+            "saving_text": "Save [amount]"
           }
         },
-        "variant_picker_bnBfzq": {
-          "type": "variant_picker",
+        "highlights_yM4YF9": {
+          "type": "highlights",
           "settings": {
-            "picker_type": "button",
-            "color_swatch_names": "",
-            "variant_picture_swatch_names": "",
-            "thumb_size": 60,
-            "radius": "default",
-            "border_radius": 0,
-            "dropdown_swatch_names": "",
-            "margin-top": 8,
-            "margin-bottom": 8,
-            "size_icon": "check_mark",
-            "size_link": "",
-            "variant_name": "",
-            "size_content": "",
-            "metafield": "",
-            "enable-striped-rows": true
+            "lines": "",
+            "icon": "tick",
+            "limit": 3
           }
         },
-        "inventory_yGiXjY": {
-          "type": "inventory",
+        "packs_idTEYn": {
+          "type": "packs",
           "settings": {
-            "inventory_threshold": 10,
-            "show_inventory_quantity": true
+            "legend": "",
+            "pack_option": "Pack",
+            "default_pack": 2,
+            "best_pack": 3,
+            "best_label": "Best value",
+            "saving_text": "Save [amount]",
+            "each_text": "[price] each"
           }
         },
-        "buy_buttons_3Jt9jP": {
-          "type": "buy_buttons",
+        "buy_abgkpc": {
+          "type": "buy",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true,
-            "button-background": "transparent",
-            "button-text": "transparent",
-            "button-text-hover": "transparent",
-            "button-background-hover": "transparent",
-            "show_qty_selector": true
+            "text": "",
+            "show_price": true,
+            "show_express": true
           }
         },
-        "bulletpoints_aFDqhq": {
-          "type": "bulletpoints",
+        "payment_icons_hByF4x": {
+          "type": "payment_icons",
+          "settings": {}
+        },
+        "trust_NTBJit": {
+          "type": "trust",
           "settings": {
-            "metafield": "",
-            "default_text": "Bulletpoint text 1\nBulletpoint text 2\nBulletpoint text 3"
+            "icon_1": "secure",
+            "text_1": "Secure Shopify checkout",
+            "icon_2": "returns",
+            "text_2": "",
+            "icon_3": "shipping",
+            "text_3": "",
+            "icon_4": "support",
+            "text_4": ""
           }
         },
-        "separator_DwtEh4": {
-          "type": "separator",
+        "pairs_cAUB8J": {
+          "type": "pairs",
           "settings": {
-            "show-separator-line": true,
-            "color-background": "#000000",
-            "margin-top": 8,
-            "margin-bottom": 8
+            "products": [],
+            "heading": "Pairs well with",
+            "button": "Add"
           }
         },
-        "description_HKF9JV": {
-          "type": "description",
+        "row_KW4i8y": {
+          "type": "row",
           "settings": {
-            "is_open": false,
-            "icon": "none"
+            "title": "Details",
+            "source": "details",
+            "content": "",
+            "open": false
           }
         },
-        "separator_7TYXkg": {
-          "type": "separator",
+        "row_qUaHW8": {
+          "type": "row",
           "settings": {
-            "show-separator-line": true,
-            "color-background": "#000000",
-            "margin-top": 8,
-            "margin-bottom": 8
-          }
-        },
-        "share_buttons_mQbFdc": {
-          "type": "share_buttons",
-          "settings": {
-            "heading": "Share",
-            "social_facebook_link": true,
-            "social_twitter_link": true,
-            "social_pinterest_link": true,
-            "social_whatsapp_link": true,
-            "mail_link": true
+            "title": "How to use",
+            "source": "how_to",
+            "content": "",
+            "open": false
           }
         }
       },
       "block_order": [
-        "title_kFhCCc",
-        "price_wxL8gh",
-        "variant_picker_bnBfzq",
-        "inventory_yGiXjY",
-        "buy_buttons_3Jt9jP",
-        "bulletpoints_aFDqhq",
-        "separator_DwtEh4",
-        "description_HKF9JV",
-        "separator_7TYXkg",
-        "share_buttons_mQbFdc"
+        "title_eyJ9pP",
+        "rating_JMn9En",
+        "price_WRpdQL",
+        "highlights_yM4YF9",
+        "packs_idTEYn",
+        "buy_abgkpc",
+        "payment_icons_hByF4x",
+        "trust_NTBJit",
+        "pairs_cAUB8J",
+        "row_KW4i8y",
+        "row_qUaHW8"
       ],
-      "disabled": true,
-      "name": "t:sections.featured-product.presets.name",
+      "name": "Miloir featured product",
       "settings": {
-        "advanced_heading": false,
-        "heading": "Featured product",
-        "heading_richtext": "<h2>Your headline here</h2>",
         "product": "",
-        "desktop-media-size": "normal",
-        "desktop-layout": "carousel-vertical",
-        "desktop-image-ratio": "original",
-        "enable_video_looping": false,
-        "video_controls": false,
-        "video_custom_play_controls": false,
-        "video_custom_mute_controls": false,
-        "enable-preselected-variant": true,
-        "enable-image-zoom": true,
-        "mobile-image": "normal",
-        "show-thumbnails-mobile": false,
-        "margin-top": 20,
-        "margin-bottom": 20
+        "heading": "",
+        "text": "",
+        "photos_right": false,
+        "show_sticky": false,
+        "benefits_heading": "Why you will like it",
+        "how_heading": "How to use",
+        "background": "#FFFFFF",
+        "soft_color": "#F4EEDA",
+        "soft_color_2": "#ECF5E9",
+        "badge_color": "#E3F2E6"
       }
     },
     "main": {
@@ -278,66 +270,66 @@
         "c1": {
           "type": "card",
           "settings": {
-            "label": "The look",
-            "heading": "Lashes that look lifted and defined",
-            "ticks": "Helps lashes look curled and defined\nSeparated-looking finish\nBeeswax for hold\nReady in a couple of coats",
-            "show_button": true,
             "photo": 1,
             "zoom": 80,
             "focus_x": 50,
-            "focus_y": 56
+            "focus_y": 56,
+            "label": "The look",
+            "heading": "Lashes that look lifted and defined",
+            "ticks": "Helps lashes look curled and defined\nSeparated-looking finish\nBeeswax for hold\nReady in a couple of coats",
+            "show_button": true
           }
         },
         "c2": {
           "type": "card",
           "settings": {
-            "label": "The brush",
-            "heading": "Slim enough for small lashes",
-            "ticks": "Slim brush reaches small lashes\nWiggle from root to tip\nAdd a second coat before the first dries",
-            "show_button": false,
             "photo": 1,
             "zoom": 260,
             "focus_x": 74,
-            "focus_y": 30
+            "focus_y": 30,
+            "label": "The brush",
+            "heading": "Slim enough for small lashes",
+            "ticks": "Slim brush reaches small lashes\nWiggle from root to tip\nAdd a second coat before the first dries",
+            "show_button": false
           }
         },
         "c3": {
           "type": "card",
           "settings": {
-            "label": "The wear",
-            "heading": "Waterproof and smudge-resistant",
-            "ticks": "Waterproof formula\nSmudge-resistant wear\nRemove with an oil-based eye makeup remover",
-            "show_button": true,
             "photo": 1,
             "zoom": 140,
             "focus_x": 62,
-            "focus_y": 38
+            "focus_y": 38,
+            "label": "The wear",
+            "heading": "Waterproof and smudge-resistant",
+            "ticks": "Waterproof formula\nSmudge-resistant wear\nRemove with an oil-based eye makeup remover",
+            "show_button": true
           }
         },
         "c4": {
           "type": "card",
           "settings": {
-            "label": "The feel",
-            "heading": "A conditioned feel with panthenol",
-            "ticks": "Made with panthenol\nMade with beeswax, so it is not vegan",
-            "show_button": false,
             "photo": 1,
             "zoom": 120,
             "focus_x": 50,
-            "focus_y": 60
+            "focus_y": 60,
+            "label": "The feel",
+            "heading": "A conditioned feel with panthenol",
+            "ticks": "Made with panthenol\nMade with beeswax, so it is not vegan",
+            "show_button": false
           }
         },
         "c5": {
           "type": "card",
           "settings": {
-            "label": "The tube",
-            "heading": "Made for everyday bags",
-            "ticks": "Slim blue tube\n10ml\nReplace 3 months after opening for eye hygiene",
-            "show_button": true,
             "photo": 1,
             "zoom": 180,
             "focus_x": 60,
-            "focus_y": 70
+            "focus_y": 70,
+            "label": "The tube",
+            "heading": "Made for everyday bags",
+            "ticks": "Slim blue tube\n10ml\nReplace 3 months after opening for eye hygiene",
+            "show_button": true
           }
         }
       },
@@ -356,6 +348,89 @@
         "color_2": "#ecf5e9"
       }
     },
+    "steps": {
+      "type": "miloir-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "heading": "Curl",
+            "text": "Curl lashes first if you like."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "heading": "Wiggle",
+            "text": "Wiggle the brush from root to tip."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "heading": "Layer",
+            "text": "Add a second coat before the first dries."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "heading": "Remove",
+            "text": "Take it off with an oil-based eye makeup remover."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "only_product": "curling-lash-mascara-panthenol",
+        "heading": "How to use",
+        "text": "",
+        "soft_color_2": "#faf7ef"
+      }
+    },
+    "facts": {
+      "type": "miloir-facts",
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Net content",
+            "value": "10ml"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "Made with",
+            "value": "Beeswax and panthenol"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "After opening",
+            "value": "Replace after 3 months for eye hygiene"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "settings": {
+        "only_product": "curling-lash-mascara-panthenol",
+        "heading": "The details",
+        "care_heading": "Good to know",
+        "care": "For external use only.\nContains beeswax, so it is not vegan.\nDo not share mascara.\nDo not use if you have an eye infection.\nStop using it and rinse with water if irritation occurs.",
+        "soft_color": "#f4eeda"
+      }
+    },
     "guarantee": {
       "type": "miloir-guarantee",
       "settings": {
@@ -363,6 +438,24 @@
         "text": "<p>Return unopened items within 90 days of delivery. You pay return postage unless the item is damaged, faulty or incorrect.</p>",
         "button_label": "Choose your pack",
         "background": "#f4eeda"
+      }
+    },
+    "related": {
+      "type": "miloir-bestsellers",
+      "settings": {
+        "heading": "Complete your routine",
+        "products": [
+          "peptide-caffeine-hydrogel-under-eye-patches",
+          "pdrn-pink-collagen-multi-balm-stick",
+          "pdrn-pink-collagen-gel-toner-pads",
+          "papaya-vitamin-c-facial-cleanser"
+        ],
+        "button_label": "Add to cart",
+        "choose_label": "Quick add",
+        "badge_text": "Save [percent]",
+        "pack_badge_text": "Save up to [percent]",
+        "badge_background": "#e3f2e6",
+        "card_background": "#ffffff"
       }
     },
     "videos": {
@@ -456,111 +549,10 @@
         "note": "You can unsubscribe at any time.",
         "background": "#151515"
       }
-    },
-    "steps": {
-      "type": "miloir-steps",
-      "blocks": {
-        "s1": {
-          "type": "step",
-          "settings": {
-            "heading": "Curl",
-            "text": "Curl lashes first if you like."
-          }
-        },
-        "s2": {
-          "type": "step",
-          "settings": {
-            "heading": "Wiggle",
-            "text": "Wiggle the brush from root to tip."
-          }
-        },
-        "s3": {
-          "type": "step",
-          "settings": {
-            "heading": "Layer",
-            "text": "Add a second coat before the first dries."
-          }
-        },
-        "s4": {
-          "type": "step",
-          "settings": {
-            "heading": "Remove",
-            "text": "Take it off with an oil-based eye makeup remover."
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "settings": {
-        "heading": "How to use",
-        "text": "",
-        "soft_color_2": "#FAF7EF",
-        "only_product": "curling-lash-mascara-panthenol"
-      }
-    },
-    "facts": {
-      "type": "miloir-facts",
-      "blocks": {
-        "f1": {
-          "type": "fact",
-          "settings": {
-            "label": "Net content",
-            "value": "10ml"
-          }
-        },
-        "f2": {
-          "type": "fact",
-          "settings": {
-            "label": "Made with",
-            "value": "Beeswax and panthenol"
-          }
-        },
-        "f3": {
-          "type": "fact",
-          "settings": {
-            "label": "After opening",
-            "value": "Replace after 3 months for eye hygiene"
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2",
-        "f3"
-      ],
-      "settings": {
-        "heading": "The details",
-        "care_heading": "Good to know",
-        "care": "For external use only.\nContains beeswax, so it is not vegan.\nDo not share mascara.\nDo not use if you have an eye infection.\nStop using it and rinse with water if irritation occurs.",
-        "soft_color": "#F4EEDA",
-        "only_product": "curling-lash-mascara-panthenol"
-      }
-    },
-    "related": {
-      "type": "miloir-bestsellers",
-      "settings": {
-        "heading": "Complete your routine",
-        "products": [
-          "peptide-caffeine-hydrogel-under-eye-patches",
-          "pdrn-pink-collagen-multi-balm-stick",
-          "pdrn-pink-collagen-gel-toner-pads",
-          "papaya-vitamin-c-facial-cleanser"
-        ],
-        "button_label": "Add to cart",
-        "choose_label": "Quick add",
-        "badge_text": "Save [percent]",
-        "pack_badge_text": "Save up to [percent]",
-        "badge_background": "#E3F2E6",
-        "card_background": "#FFFFFF"
-      }
     }
   },
   "order": [
-    "featured_product_kiHwyF",
+    "miloir_featured_product_cjYbQY",
     "main",
     "compare",
     "intro",
