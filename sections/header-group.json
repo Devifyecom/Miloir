@@ -17,14 +17,14 @@
         "announcement_pHd987": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on orders over $50",
+            "text": "Free shipping Worldwide",
             "link": ""
           }
         },
         "announcement_YnK6g6": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on orders over $50",
+            "text": "Free shipping Worldwide",
             "link": ""
           }
         }
@@ -84,7 +84,6 @@
         "header_always_blurred": false,
         "show_line_separator": true,
         "show_shadow": false,
-        "logo": "shopify://shop_images/Miloir_logo.png",
         "large_screen_logo_width": 120,
         "mobile_screen_logo_width": 90,
         "menu": "main-menu",
