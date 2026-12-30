@@ -1,61 +1,236 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "hero": { "type": "miloir-hero", "settings": {
-      "product": "curling-lash-mascara-panthenol", "height": 500,
-      "label": "Miloir makeup and skincare",
-      "heading": "Lifted lashes in a couple of coats",
-      "text": "A waterproof curling mascara with beeswax for hold and panthenol for a conditioned feel.",
-      "button_label": "Shop mascara", "link": "shopify://products/curling-lash-mascara-panthenol",
-      "text_color": "dark", "shade": 50, "background": "#F4EEDA" } },
-    "trust": { "type": "miloir-trust-strip",
+    "hero": {
+      "type": "miloir-hero",
+      "settings": {
+        "product": "curling-lash-mascara-panthenol",
+        "height": 500,
+        "label": "Miloir makeup and skincare",
+        "heading": "Lifted lashes in a couple of coats",
+        "text": "A waterproof curling mascara with beeswax for hold and panthenol for a conditioned feel.",
+        "button_label": "Shop mascara",
+        "link": "shopify://products/curling-lash-mascara-panthenol",
+        "text_color": "dark",
+        "shade": 50,
+        "background": "#F4EEDA"
+      }
+    },
+    "trust": {
+      "type": "miloir-trust-strip",
       "blocks": {
-        "t1": { "type": "item", "settings": { "icon": "secure", "text": "Secure Shopify checkout" } },
-        "t2": { "type": "item", "settings": { "icon": "pack", "text": "Save on selected packs" } },
-        "t3": { "type": "item", "settings": { "icon": "steps", "text": "Simple how-to steps for every product" } } },
-      "block_order": ["t1", "t2", "t3"], "settings": { "background": "#FFFFFF" } },
-    "bestsellers": { "type": "miloir-bestsellers", "settings": {
-      "heading": "Shop our favorites",
-      "products": ["curling-lash-mascara-panthenol", "overnight-collagen-wrapping-mask", "pdrn-pink-collagen-gel-toner-pads", "peptide-caffeine-hydrogel-under-eye-patches"],
-      "button_label": "Add to cart", "choose_label": "Quick add",
-      "badge_text": "Save [percent]", "pack_badge_text": "Save up to [percent]",
-      "badge_background": "#E3F2E6", "card_background": "#FFFFFF" } },
-    "promo": { "type": "miloir-promo-tiles",
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "secure",
+            "text": "Secure Shopify checkout"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "pack",
+            "text": "Save on selected packs"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "steps",
+            "text": "Simple how-to steps for every product"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "background": "#FFFFFF"
+      }
+    },
+    "bestsellers": {
+      "type": "miloir-bestsellers",
+      "settings": {
+        "heading": "Shop our favorites",
+        "products": [
+          "curling-lash-mascara-panthenol",
+          "overnight-collagen-wrapping-mask",
+          "pdrn-pink-collagen-gel-toner-pads",
+          "peptide-caffeine-hydrogel-under-eye-patches"
+        ],
+        "button_label": "Add to cart",
+        "choose_label": "Quick add",
+        "badge_text": "Save [percent]",
+        "pack_badge_text": "Save up to [percent]",
+        "badge_background": "#E3F2E6",
+        "card_background": "#FFFFFF"
+      }
+    },
+    "promo": {
+      "type": "miloir-promo-tiles",
       "blocks": {
-        "p1": { "type": "tile", "settings": { "product": "overnight-collagen-wrapping-mask", "label": "Night care", "heading": "Brush it on, go to sleep, peel it off", "text": "A clear gel mask that leaves skin feeling soft by morning.", "button_label": "Shop the mask", "text_color": "dark", "shade": 60, "background": "#F4EEDA" } },
-        "p2": { "type": "tile", "settings": { "product": "peptide-caffeine-hydrogel-under-eye-patches", "label": "Eye care", "heading": "A cool reset for tired-looking eyes", "text": "60 patches, enough for 30 uses.", "button_label": "Shop patches", "text_color": "dark", "shade": 60, "background": "#ECF5E9" } } },
-      "block_order": ["p1", "p2"], "settings": {} },
-    "reviews": { "type": "miloir-reviews", "settings": { "heading": "What customers say" } },
-    "story": { "type": "miloir-story", "settings": {
-      "product_front": "pdrn-pink-collagen-multi-balm-stick", "product_back": "papaya-vitamin-c-facial-cleanser",
-      "heading": "Our story", "text": "<p>[NEEDS INPUT] Two or three sentences on who started Miloir, why, and how you choose your products.</p>",
-      "button_label": "About us", "color_front": "#F4EEDA", "color_back": "#ECF5E9" } },
-    "faq": { "type": "miloir-faq",
+        "p1": {
+          "type": "tile",
+          "settings": {
+            "product": "overnight-collagen-wrapping-mask",
+            "label": "Night care",
+            "heading": "Brush it on, go to sleep, peel it off",
+            "text": "A clear gel mask that leaves skin feeling soft by morning.",
+            "button_label": "Shop the mask",
+            "text_color": "dark",
+            "shade": 60,
+            "background": "#F4EEDA"
+          }
+        },
+        "p2": {
+          "type": "tile",
+          "settings": {
+            "product": "peptide-caffeine-hydrogel-under-eye-patches",
+            "label": "Eye care",
+            "heading": "A cool reset for tired-looking eyes",
+            "text": "60 patches, enough for 30 uses.",
+            "button_label": "Shop patches",
+            "text_color": "dark",
+            "shade": 60,
+            "background": "#ECF5E9"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2"
+      ],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "miloir-reviews",
+      "settings": {
+        "heading": "What customers say"
+      }
+    },
+    "story": {
+      "type": "miloir-story",
+      "settings": {
+        "product_front": "pdrn-pink-collagen-multi-balm-stick",
+        "product_back": "papaya-vitamin-c-facial-cleanser",
+        "heading": "Our story",
+        "text": "<p>[NEEDS INPUT] Two or three sentences on who started Miloir, why, and how you choose your products.</p>",
+        "button_label": "About us",
+        "color_front": "#F4EEDA",
+        "color_back": "#ECF5E9"
+      }
+    },
+    "faq": {
+      "type": "miloir-faq",
       "blocks": {
-        "q1": { "type": "question", "settings": { "question": "How long does shipping take?", "answer": "<p>[NEEDS INPUT] Real processing and delivery times, and the free shipping threshold.</p>" } },
-        "q2": { "type": "question", "settings": { "question": "Can I return my order?", "answer": "<p>[NEEDS INPUT] Real return terms and number of days.</p>" } },
-        "q3": { "type": "question", "settings": { "question": "Which payment methods do you accept?", "answer": "<p>[NEEDS INPUT] The payment methods switched on at checkout.</p>" } },
-        "q4": { "type": "question", "settings": { "question": "Can I use your products on sensitive skin?", "answer": "<p>Everyone's skin is different. Test skincare on your inner arm 24 hours before first use, and avoid broken or irritated skin. Stop using a product if redness or itching occurs. Each product page lists its own precautions.</p>" } },
-        "q5": { "type": "question", "settings": { "question": "How do I track my order?", "answer": "<p>[NEEDS INPUT] How and when customers receive tracking.</p>" } } },
-      "block_order": ["q1", "q2", "q3", "q4", "q5"],
-      "settings": { "heading": "Frequently asked questions", "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Send us a message</a>.</p>", "row_background": "#F4EEDA" } },
-    "services": { "type": "miloir-services",
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>[NEEDS INPUT] Real processing and delivery times, and the free shipping threshold.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return my order?",
+            "answer": "<p>[NEEDS INPUT] Real return terms and number of days.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Which payment methods do you accept?",
+            "answer": "<p>[NEEDS INPUT] The payment methods switched on at checkout.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use your products on sensitive skin?",
+            "answer": "<p>Everyone's skin is different. Test skincare on your inner arm 24 hours before first use, and avoid broken or irritated skin. Stop using a product if redness or itching occurs. Each product page lists its own precautions.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>[NEEDS INPUT] How and when customers receive tracking.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "heading": "Frequently asked questions",
+        "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Send us a message</a>.</p>",
+        "row_background": "#F4EEDA"
+      }
+    },
+    "services": {
+      "type": "miloir-services",
       "blocks": {
-        "s1": { "type": "service", "settings": { "icon": "shipping", "heading": "Shipping", "text": "<p>[NEEDS INPUT] Threshold and delivery time.</p>" } },
-        "s2": { "type": "service", "settings": { "icon": "support", "heading": "Need help?", "text": "<p><a href=\"/pages/contact\">Send us a message</a> about your order or a product.</p>" } },
-        "s3": { "type": "service", "settings": { "icon": "secure", "heading": "Secure payment", "text": "<p>Your payment is processed through Shopify's secure checkout.</p>" } } },
-      "block_order": ["s1", "s2", "s3"], "settings": { "icon_background": "#F4EEDA" } },
-    "newsletter": { "type": "miloir-newsletter", "settings": {
-      "heading": "Beauty news from Miloir", "text": "New products and simple how-tos, sent to your inbox.",
-      "placeholder": "Your email address", "button_label": "Sign up", "note": "You can unsubscribe at any time.", "background": "#151515" } }
+        "s1": {
+          "type": "service",
+          "settings": {
+            "icon": "shipping",
+            "heading": "Shipping",
+            "text": "<p>[NEEDS INPUT] Threshold and delivery time.</p>"
+          }
+        },
+        "s2": {
+          "type": "service",
+          "settings": {
+            "icon": "support",
+            "heading": "Need help?",
+            "text": "<p><a href=\"/pages/contact\">Send us a message</a> about your order or a product.</p>"
+          }
+        },
+        "s3": {
+          "type": "service",
+          "settings": {
+            "icon": "secure",
+            "heading": "Secure payment",
+            "text": "<p>Your payment is processed through Shopify's secure checkout.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "icon_background": "#F4EEDA"
+      }
+    },
+    "newsletter": {
+      "type": "miloir-newsletter",
+      "settings": {
+        "heading": "Beauty news from Miloir",
+        "text": "New products and simple how-tos, sent to your inbox.",
+        "placeholder": "Your email address",
+        "button_label": "Sign up",
+        "note": "You can unsubscribe at any time.",
+        "background": "#151515"
+      }
+    }
   },
-  "order": ["hero", "trust", "bestsellers", "promo", "reviews", "story", "faq", "services", "newsletter"]
+  "order": [
+    "hero",
+    "trust",
+    "bestsellers",
+    "promo",
+    "reviews",
+    "story",
+    "faq",
+    "services",
+    "newsletter"
+  ]
 }
