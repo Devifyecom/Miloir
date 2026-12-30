@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "footer",
   "name": "Footer Group",
@@ -8,36 +17,36 @@
         "menu_TyWCqJ": {
           "type": "menu",
           "settings": {
-            "heading_links": "Categories",
-            "links": "categories"
+            "heading_links": "Explore",
+            "links": "main-menu"
           }
         },
-        "menu_DzCNd6": {
-          "type": "menu",
+        "text_help": {
+          "type": "text",
           "settings": {
-            "heading_links": "Customer Service",
-            "links": "customer-service"
+            "heading_text": "Need help?",
+            "text": "<p><a href=\"/pages/contact\">Send us a message</a> about your order or a product.</p>"
           }
         },
-        "menu_9YUhCX": {
-          "type": "menu",
+        "text_info": {
+          "type": "text",
           "settings": {
-            "heading_links": "Information",
-            "links": "information"
+            "heading_text": "Information",
+            "text": "<p><a href=\"/policies/privacy-policy\">Privacy policy</a></p>"
           }
         },
         "text_DY7pny": {
           "type": "text",
           "settings": {
-            "heading_text": "About Us",
-            "text": "<p>We could not have created this demo without the help of an amazing source of content and products. Visit our about page to find out where all the products used in this demo care from.   <a href=\"/pages/about-us\" title=\"About us\">More Info</a></p>"
+            "heading_text": "About Miloir",
+            "text": "<p>Makeup and skincare with simple how-to steps for every product.</p>"
           }
         }
       },
       "block_order": [
         "menu_TyWCqJ",
-        "menu_DzCNd6",
-        "menu_9YUhCX",
+        "text_help",
+        "text_info",
         "text_DY7pny"
       ],
       "settings": {
@@ -50,7 +59,7 @@
         "enable_follow_on_shop": true,
         "show-payments-icons": true,
         "show-copyright": false,
-        "text": "© 2026 Wonder Fashion Demo.  Powered by Shopify.",
+        "text": "© 2026 Miloir",
         "big-logo": "",
         "big-logo-width": 100,
         "margin-top": 56,
