@@ -116,6 +116,40 @@
     },
     "reviews": {
       "type": "miloir-reviews",
+      "blocks": {
+        "review_4F6CCh": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "xyz",
+            "name": "abc",
+            "product": ""
+          }
+        },
+        "review_DJwJ7K": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "xyz",
+            "name": "abc",
+            "product": ""
+          }
+        },
+        "review_jaekCQ": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "xyz",
+            "name": "abc",
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_4F6CCh",
+        "review_DJwJ7K",
+        "review_jaekCQ"
+      ],
       "settings": {
         "heading": "What customers say"
       }
