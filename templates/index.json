@@ -193,7 +193,7 @@
           "type": "question",
           "settings": {
             "question": "Which payment methods do you accept?",
-            "answer": "<p>[NEEDS INPUT] The payment methods switched on at checkout.</p>",
+            "answer": "<p>XYZ The payment methods switched on at checkout.</p>",
             "product": ""
           }
         },
@@ -209,7 +209,7 @@
           "type": "question",
           "settings": {
             "question": "How do I track my order?",
-            "answer": "<p>[NEEDS INPUT] How and when customers receive tracking.</p>",
+            "answer": "<p>XYZ How and when customers receive tracking.</p>",
             "product": ""
           }
         }
