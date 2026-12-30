@@ -1,0 +1,1321 @@
+{%- liquid
+  assign s = section.settings
+  assign fp = s.product
+  if fp == blank
+    assign fp = product
+  endif
+-%}
+{%- if fp == blank -%}
+  {%- if request.design_mode -%}
+    {{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+    <div class="mlr"><div class="mlr__inner"><h2 class="mlr__title">Miloir featured product</h2><p>Choose a product in this section's settings. Shoppers see nothing here until you do.</p></div></div>
+  {%- endif -%}
+{%- else -%}
+{{ 'miloir-base.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-home.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-pdp.css' | asset_url | stylesheet_tag }}
+{{ 'miloir-featured.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'miloir-cart.js' | asset_url }}" defer></script>
+<script src="{{ 'miloir-featured.js' | asset_url }}" defer></script>
+{%- liquid
+  assign form_id = 'miloir-featured-form-' | append: section.id
+  assign has_buy = false
+  assign saving_text = ''
+  assign add_text = 'products.product.add_to_cart' | t
+  assign sold_text = 'products.product.sold_out' | t
+  assign pack_option = ''
+  assign default_pack = 0
+  for block in section.blocks
+    case block.type
+      when 'buy'
+        assign has_buy = true
+        if block.settings.text != blank
+          assign add_text = block.settings.text
+        endif
+      when 'price'
+        assign saving_text = block.settings.saving_text
+      when 'packs'
+        assign pack_option = block.settings.pack_option
+        assign default_pack = block.settings.default_pack
+    endcase
+  endfor
+  assign is_packs = false
+  if fp.options.size == 1 and fp.options.first == pack_option
+    assign is_packs = true
+  endif
+-%}
+{%- capture picked -%}{% render 'miloir-current-variant', product: fp, option_name: pack_option, position: default_pack %}{%- endcapture -%}
+{%- liquid
+  assign picked_id = picked | strip | plus: 0
+  assign current = fp.selected_or_first_available_variant
+  for item in fp.variants
+    if item.id == picked_id
+      assign current = item
+    endif
+  endfor
+  assign saving = 0
+  if current.compare_at_price > current.price
+    assign saving = current.compare_at_price | minus: current.price
+  endif
+  assign saving_money = saving | money | strip_html
+-%}
+
+{%- comment -%} Sort the product's own description into highlights, details and how-to steps. {%- endcomment -%}
+{%- assign details = '' -%}
+{%- assign how_to = '' -%}
+{%- assign benefits = '' -%}
+{%- assign parts = fp.description | split: '<h3' -%}
+{%- for part in parts -%}
+  {%- if forloop.first -%}
+    {%- assign details = part -%}
+  {%- else -%}
+    {%- liquid
+      assign bits = part | split: '</h3>'
+      assign name = bits.first | split: '>' | last | strip
+      if name == s.how_heading
+        assign how_to = bits.last
+      else
+        if name == s.benefits_heading
+          assign benefits = bits.last
+        endif
+        assign details = details | append: '<h3' | append: part
+      endif
+    -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<div class="mlr mlr-fp" style="--mlr-bg: {{ s.background }}; --mlr-soft: {{ s.soft_color }}; --mlr-soft-2: {{ s.soft_color_2 }}; --mlr-row-bg: {{ s.soft_color }}; --mlr-badge-bg: {{ s.badge_color }};" data-mlf>
+  {%- if s.heading != blank or s.text != blank -%}
+    <div class="mlr__inner mlr__head mlr__head--center">
+      {%- if s.heading != blank -%}<h2 class="mlr__title">{{ s.heading | escape }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="mlr__text">{{ s.text }}</div>{%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="mlr__inner mlr-pdp__grid{% if s.photos_right %} mlr-fp__grid--flip{% endif %}">
+    <div class="mlr-pdp__gallery">
+      {% render 'miloir-gallery', product: fp, variant: current, label: fp.title %}
+    </div>
+
+    <div class="mlr-buy">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+
+          {%- when 'rating' -%}
+            {%- assign review_count = fp.metafields.reviews.rating_count.value | default: 0 -%}
+            {%- if review_count > 0 -%}
+              <p class="mlr-buy__rating" {{ block.shopify_attributes }}>
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>
+                <span>{{ fp.metafields.reviews.rating.value.rating }} / {{ fp.metafields.reviews.rating.value.scale_max }} ({{ review_count }})</span>
+              </p>
+            {%- elsif request.design_mode -%}
+              <p class="mlr-buy__rating" {{ block.shopify_attributes }}>Star rating: hidden from shoppers until this product has real reviews.</p>
+            {%- endif -%}
+
+          {%- when 'title' -%}
+            <div {{ block.shopify_attributes }}>
+              {%- if b.label != blank -%}<p class="mlr-fp__label">{{ b.label | escape }}</p>{%- endif -%}
+              {%- assign shown_title = b.title | default: fp.title -%}
+              <h2 class="mlr__title mlr-buy__title">{% if b.link %}<a href="{{ fp.url }}">{{ shown_title | escape }}</a>{% else %}{{ shown_title | escape }}{% endif %}</h2>
+            </div>
+
+          {%- when 'price' -%}
+            <p class="mlr-buy__price mlr__price" {{ block.shopify_attributes }}>
+              <span data-mlf-price>{{ current.price | money | strip_html }}</span>
+              <span class="mlr__sr" data-mlf-compare-label{% if saving == 0 %} hidden{% endif %}>{{ 'products.product.price.regular_price' | t }}</span>
+              <s data-mlf-compare{% if saving == 0 %} hidden{% endif %}>{% if saving > 0 %}{{ current.compare_at_price | money | strip_html }}{% endif %}</s>
+              {%- if saving_text != blank %}
+                <span class="mlr-buy__saving" data-mlf-saving{% if saving == 0 %} hidden{% endif %}>{% if saving > 0 %}{{ saving_text | replace: '[amount]', saving_money | escape }}{% endif %}</span>
+              {%- endif -%}
+            </p>
+
+          {%- when 'highlights' -%}
+            {%- if b.lines != blank -%}
+              {%- assign items = b.lines | newline_to_br | split: '<br />' -%}
+              {%- assign skip = 0 -%}
+            {%- else -%}
+              {%- assign items = benefits | split: '<li>' -%}
+              {%- assign skip = 1 -%}
+            {%- endif -%}
+            {%- if items.size > skip -%}
+              <ul class="mlr-buy__benefits" role="list" {{ block.shopify_attributes }}>
+                {%- for item in items offset: skip limit: b.limit -%}
+                  {%- assign line = item | split: '</li>' | first | strip_html | strip -%}
+                  {%- if line != blank -%}<li><span>{% render 'miloir-icon', name: b.icon %}</span><span>{{ line }}</span></li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+          {%- when 'packs' -%}
+            {%- unless fp.has_only_default_variant -%}
+              {%- capture radio -%}name="mlr-pack-{{ section.id }}" form="{{ form_id }}"{%- endcapture -%}
+              {%- capture cards -%}{% render 'miloir-pack-cards', product: fp, variant: current, is_packs: is_packs, legend: b.legend, best_position: b.best_pack, best_label: b.best_label, saving_text: b.saving_text, each_text: b.each_text %}{%- endcapture -%}
+              <div {{ block.shopify_attributes }}>{{ cards | replace: 'name="mlr-pack"', radio }}</div>
+            {%- endunless -%}
+
+          {%- when 'buy' -%}
+            <div {{ block.shopify_attributes }}>
+              {%- form 'product', fp, id: form_id, class: 'mlr-buy__form', novalidate: 'novalidate', data-mlr-cart-form: 'true' -%}
+                <input type="hidden" name="id" value="{{ current.id }}" data-mlf-id>
+                <input type="hidden" name="quantity" value="1">
+                <div class="mlr-buy__cta">
+                  <button class="mlr__button" type="submit" name="add" data-mlf-buy data-mlf-main{% unless current.available %} disabled{% endunless %}>
+                    <span data-mlf-buy-label>{% if current.available %}{{ add_text | escape }}{% else %}{{ sold_text }}{% endif %}</span>
+                    {%- if b.show_price %}<span data-mlf-buy-price{% unless current.available %} hidden{% endunless %}>&middot; <span data-mlf-price>{{ current.price | money | strip_html }}</span></span>{%- endif -%}
+                  </button>
+                  <p class="mlr__error" role="alert" data-mlr-error></p>
+                  {%- if b.show_express -%}{{ form | payment_button }}{%- endif -%}
+                </div>
+              {%- endform -%}
+            </div>
+
+          {%- when 'payment_icons' -%}
+            {%- if shop.enabled_payment_types.size > 0 -%}
+              <div class="mlr-buy__cards" {{ block.shopify_attributes }}>
+                {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}
+              </div>
+            {%- elsif request.design_mode -%}
+              <p {{ block.shopify_attributes }}>Payment icons: hidden until a payment method is active.</p>
+            {%- endif -%}
+
+          {%- when 'trust' -%}
+            {%- capture points -%}
+              {%- for i in (1..4) -%}
+                {%- assign text_id = 'text_' | append: i -%}
+                {%- assign icon_id = 'icon_' | append: i -%}
+                {%- if b[text_id] == blank -%}{%- continue -%}{%- endif -%}
+                <li><span>{% render 'miloir-icon', name: b[icon_id] %}</span><span>{{ b[text_id] | escape }}</span></li>
+              {%- endfor -%}
+            {%- endcapture -%}
+            {%- if points != blank -%}<ul class="mlr-buy__trust" role="list" {{ block.shopify_attributes }}>{{ points }}</ul>{%- endif -%}
+
+          {%- when 'pairs' -%}
+            <div {{ block.shopify_attributes }}>{% render 'miloir-pairs-with', products: b.products, product: fp, heading: b.heading, button_label: b.button %}</div>
+
+          {%- when 'row' -%}
+            {%- liquid
+              assign row_content = b.content
+              case b.source
+                when 'details'
+                  assign row_content = details
+                when 'how_to'
+                  assign row_content = how_to
+                when 'description'
+                  assign row_content = fp.description
+              endcase
+            -%}
+            {%- if row_content != blank -%}
+              {%- capture attributes -%}{{ block.shopify_attributes }}{% if b.open %} open{% endif %}{%- endcapture -%}
+              {% render 'miloir-accordion', title: b.title, content: row_content, attributes: attributes %}
+            {%- endif -%}
+
+          {%- when 'text' -%}
+            {%- if b.text != blank -%}<div class="mlr__text" {{ block.shopify_attributes }}>{{ b.text }}</div>{%- endif -%}
+
+          {%- when 'image' -%}
+            {%- if b.image != blank -%}
+              <div class="mlr-fp__image" {{ block.shopify_attributes }}>
+                {%- if b.link != blank -%}<a href="{{ b.link }}">{%- endif -%}
+                {{ b.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '360, 480, 640, 800, 1200', sizes: '(min-width: 990px) 37vw, 95vw', alt: b.image.alt }}
+                {%- if b.link != blank -%}</a>{%- endif -%}
+              </div>
+            {%- elsif request.design_mode -%}
+              <p {{ block.shopify_attributes }}>Image: choose a picture in this block's settings.</p>
+            {%- endif -%}
+
+          {%- when 'button' -%}
+            {%- if b.label != blank -%}<a class="mlr__button" href="{{ b.link | default: fp.url }}" {{ block.shopify_attributes }}>{{ b.label | escape }}</a>{%- endif -%}
+
+          {%- when 'line' -%}
+            <hr class="mlr-fp__line" {{ block.shopify_attributes }}>
+        {%- endcase -%}
+      {%- endfor -%}
+      <p class="mlr__sr" role="status" data-mlf-status></p>
+    </div>
+  </div>
+
+  {%- comment -%} Wide blocks sit below the photos. Neighbours of one kind share a list. {%- endcomment -%}
+  {%- capture wide -%}
+    {%- assign open_group = '' -%}
+    {%- assign reason_number = 0 -%}
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign show = false
+        case block.type
+          when 'heading'
+            if b.heading != blank
+              assign show = true
+            endif
+          when 'reason', 'comparison'
+            assign show = true
+          when 'guarantee'
+            if request.design_mode
+              assign show = true
+            elsif shop.refund_policy.body != blank and b.text != blank
+              assign show = true
+            endif
+          when 'video'
+            if b.video != blank or request.design_mode
+              assign show = true
+            endif
+          when 'review'
+            if b.quote != blank and b.name != blank
+              assign show = true
+            elsif request.design_mode
+              assign show = true
+            endif
+          when 'question'
+            if b.question != blank and b.answer != blank
+              assign show = true
+            elsif request.design_mode
+              assign show = true
+            endif
+        endcase
+      -%}
+      {%- unless show -%}{%- continue -%}{%- endunless -%}
+      {%- if block.type != open_group -%}
+        {%- if open_group != '' -%}</div>{%- endif -%}
+        {%- assign open_group = block.type -%}
+        {%- case open_group -%}
+          {%- when 'reason' -%}<div class="mlr-reasons__list">
+          {%- when 'video' -%}<div class="mlr-videos__list">
+          {%- when 'review' -%}<div class="mlr-reviews__grid">
+          {%- when 'question' -%}<div class="mlr-faq__rows mlr-fp__narrow">
+          {%- else -%}<div class="mlr-fp__group">
+        {%- endcase -%}
+      {%- endif -%}
+      {%- case block.type -%}
+        {%- when 'heading' -%}
+          <div class="mlr__head--center" {{ block.shopify_attributes }}>
+            <h2 class="mlr__title">{{ b.heading | escape }}</h2>
+            {%- if b.text != blank -%}<div class="mlr__text mlr-fp__sub">{{ b.text }}</div>{%- endif -%}
+          </div>
+
+        {%- when 'reason' -%}
+          {%- assign reason_number = reason_number | plus: 1 -%}
+          <article class="mlr-reason" {{ block.shopify_attributes }}>
+            {% render 'miloir-image', image: b.image, product: fp, sizes: '(min-width: 1200px) 600px, (min-width: 750px) 50vw, 100vw', class: 'mlr-reason__media' %}
+            <div class="mlr-reason__copy">
+              {%- if b.show_number or b.label != blank -%}<p class="mlr-reason__number">{% if b.show_number %}{{ reason_number | prepend: '0' }} {% endif %}{{ b.label | escape }}</p>{%- endif -%}
+              <h3 class="mlr__title">{{ b.heading | escape }}</h3>
+              <ul class="mlr-reason__ticks" role="list">
+                {%- assign ticks = b.ticks | newline_to_br | split: '<br />' -%}
+                {%- for tick in ticks -%}
+                  {%- assign line = tick | strip -%}
+                  {%- if line != blank -%}<li>{% render 'miloir-icon', name: 'tick' %}<span>{{ line | escape }}</span></li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+              {%- if b.show_button and has_buy -%}
+                <button class="mlr__button" type="submit" name="add" form="{{ form_id }}" data-mlf-buy{% unless current.available %} disabled{% endunless %}>
+                  <span data-mlf-buy-label>{% if current.available %}{{ add_text | escape }}{% else %}{{ sold_text }}{% endif %}</span>
+                  <span data-mlf-buy-price{% unless current.available %} hidden{% endunless %}>&middot; <span data-mlf-price>{{ current.price | money | strip_html }}</span></span>
+                </button>
+              {%- endif -%}
+            </div>
+          </article>
+
+        {%- when 'comparison' -%}
+          <div class="mlr-compare" {{ block.shopify_attributes }}>
+            <div class="mlr-compare__grid">
+              <div class="mlr-compare__copy">
+                <h2 class="mlr__title">{{ b.heading | escape }}</h2>
+                <div class="mlr__text">{{ b.text }}</div>
+              </div>
+              <table>
+                <caption class="mlr__sr">{{ b.heading | escape }}</caption>
+                <thead><tr><td></td><th scope="col" class="is-ours">{{ b.ours | escape }}</th><th scope="col">{{ b.theirs | escape }}</th></tr></thead>
+                <tbody>
+                  {%- assign rows = b.rows | newline_to_br | split: '<br />' -%}
+                  {%- for row in rows -%}
+                    {%- assign cells = row | strip | split: '|' -%}
+                    {%- if cells.size == 0 -%}{%- continue -%}{%- endif -%}
+                    <tr>
+                      <th scope="row">{{ cells[0] | strip | escape }}</th>
+                      <td class="is-ours">{% if b.ticks %}{% render 'miloir-icon', name: 'tick' %}{% endif %}<span>{{ cells[1] | strip | escape }}</span></td>
+                      <td>{{ cells[2] | strip | escape }}</td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        {%- when 'guarantee' -%}
+          <div class="mlr-guarantee" {{ block.shopify_attributes }}>
+            <div class="mlr-guarantee__grid">
+              {% render 'miloir-image', image: b.image, product: fp, sizes: '(min-width: 750px) 50vw, 100vw', class: 'mlr-guarantee__media' %}
+              <div>
+                {%- if shop.refund_policy.body == blank or b.text == blank -%}<p>Hidden from shoppers until your refund policy is published and the return terms are filled in.</p>{%- endif -%}
+                <h2 class="mlr__title">{{ b.heading | escape }}</h2>
+                <div class="mlr__text">{{ b.text }}{% if shop.refund_policy != blank %}<p><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a></p>{% endif %}</div>
+                {%- if b.button != blank and has_buy -%}<a class="mlr__button" href="#{{ form_id }}">{{ b.button | escape }}</a>{%- endif -%}
+              </div>
+            </div>
+          </div>
+
+        {%- when 'video' -%}
+          <div class="mlr-videos__item" {{ block.shopify_attributes }}>
+            {%- if b.video != blank -%}
+              {%- assign poster = b.poster | default: b.video.preview_image -%}
+              <video controls playsinline preload="none" crossorigin="anonymous" poster="{{ poster | image_url: width: 600 }}" aria-label="{{ b.name | escape }}">
+                {%- for source in b.video.sources -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endfor -%}
+                {%- if b.captions != blank -%}<track kind="captions" srclang="en" label="English" src="{{ b.captions | escape }}" default>{%- endif -%}
+              </video>
+              <p>{{ b.name | escape }}{% if b.paid_label != blank %} &middot; {{ b.paid_label | escape }}{% endif %}</p>
+            {%- else -%}
+              <p>Video: hidden from shoppers until you choose one.</p>
+            {%- endif -%}
+          </div>
+
+        {%- when 'review' -%}
+          <figure class="mlr-review" {{ block.shopify_attributes }}>
+            {%- if b.quote != blank and b.name != blank -%}
+              {%- if b.photo != blank -%}{% render 'miloir-image', image: b.photo, sizes: '(min-width: 750px) 33vw, 100vw', class: 'mlr-review__photo' %}{%- endif -%}
+              <div class="mlr-review__stars" role="img" aria-label="{{ b.rating }} / 5">
+                {%- for i in (1..5) -%}
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"{% if i > b.rating %} class="is-empty"{% endif %}><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>
+                {%- endfor -%}
+              </div>
+              <blockquote>{{ b.quote | escape }}</blockquote>
+              <figcaption><p class="mlr-review__by">{{ b.name | escape }}</p></figcaption>
+            {%- else -%}
+              <p>Review: hidden from shoppers until you add a genuine review and the customer's name.</p>
+            {%- endif -%}
+          </figure>
+
+        {%- when 'question' -%}
+          {%- assign answer = b.answer | default: '<p>Hidden from shoppers until you add an answer.</p>' -%}
+          {%- capture attributes -%}{{ block.shopify_attributes }}{%- endcapture -%}
+          {% render 'miloir-accordion', title: b.question, content: answer, attributes: attributes %}
+      {%- endcase -%}
+    {%- endfor -%}
+    {%- if open_group != '' -%}</div>{%- endif -%}
+  {%- endcapture -%}
+  {%- if wide != blank -%}<div class="mlr__inner mlr-fp__wide">{{ wide }}</div>{%- endif -%}
+
+  {%- if s.show_sticky and has_buy -%}
+    <div class="mlr-sticky" inert data-mlf-sticky>
+      <div class="mlr__inner mlr-sticky__inner">
+        {%- assign sticky_media = current.featured_media | default: fp.featured_media -%}
+        {%- if sticky_media -%}<img src="{{ sticky_media | image_url: width: 160 }}" width="56" height="56" alt="" loading="lazy" data-mlf-sticky-image>{%- endif -%}
+        <div class="mlr-sticky__info">
+          <span class="mlr-sticky__name">{{ fp.title | escape }}</span>
+          {% unless fp.has_only_default_variant %}<span data-mlf-pack-name>{{ current.title | escape }}</span> &middot; {% endunless %}<span class="mlr__price" data-mlf-price>{{ current.price | money | strip_html }}</span>
+        </div>
+        <button class="mlr__button mlr-sticky__button" type="submit" name="add" form="{{ form_id }}" data-mlf-buy{% unless current.available %} disabled{% endunless %}><span data-mlf-buy-label>{% if current.available %}{{ add_text | escape }}{% else %}{{ sold_text }}{% endif %}</span></button>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <script type="application/json" data-mlf-variants>
+    {
+      "add": {{ add_text | json }},
+      "soldOut": {{ sold_text | json }},
+      "variants": [
+        {%- for item in fp.variants -%}
+          {%- liquid
+            assign item_compare = ''
+            assign item_saving = ''
+            if item.compare_at_price > item.price
+              assign item_compare = item.compare_at_price | money | strip_html
+              assign item_money = item.compare_at_price | minus: item.price | money | strip_html
+              assign item_saving = saving_text | replace: '[amount]', item_money
+            endif
+            assign item_image = ''
+            if item.featured_media
+              assign item_image = item.featured_media | image_url: width: 160
+            endif
+          -%}
+          {
+            "id": {{ item.id }},
+            "title": {{ item.title | json }},
+            "available": {{ item.available }},
+            "price": {{ item.price | money | strip_html | json }},
+            "compare": {{ item_compare | json }},
+            "saving": {{ item_saving | json }},
+            "media": {{ item.featured_media.id | json }},
+            "image": {{ item_image | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Miloir featured product",
+  "tag": "section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "On product pages, blank uses the product being viewed."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading above"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text above"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "photos_right",
+      "label": "Photos on the right",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky",
+      "label": "Show sticky buy bar",
+      "info": "Leave off on product pages, which already have one.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Description headings",
+      "info": "These must match the headings in your product descriptions."
+    },
+    {
+      "type": "text",
+      "id": "benefits_heading",
+      "label": "Highlights heading",
+      "default": "Why you will like it"
+    },
+    {
+      "type": "text",
+      "id": "how_heading",
+      "label": "How-to heading",
+      "default": "How to use"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "soft_color",
+      "label": "Soft panels",
+      "default": "#F4EEDA"
+    },
+    {
+      "type": "color",
+      "id": "soft_color_2",
+      "label": "Second photo background",
+      "default": "#ECF5E9"
+    },
+    {
+      "type": "color",
+      "id": "badge_color",
+      "label": "Saving label",
+      "default": "#E3F2E6"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Small text above"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "info": "Blank uses the product name"
+        },
+        {
+          "type": "checkbox",
+          "id": "link",
+          "label": "Link to the product page",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "rating",
+      "name": "Star rating",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shows the real rating from your review app. Hidden until the product has reviews."
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Prices come from the product. Change them under Products."
+        },
+        {
+          "type": "text",
+          "id": "saving_text",
+          "label": "Saving text",
+          "info": "[amount] becomes the live saving. Blank hides it.",
+          "default": "Save [amount]"
+        }
+      ]
+    },
+    {
+      "type": "highlights",
+      "name": "Highlights",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "lines",
+          "label": "Highlights",
+          "info": "One per line. Blank uses the product description."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "tick",
+              "label": "Tick"
+            },
+            {
+              "value": "shipping",
+              "label": "Shipping"
+            },
+            {
+              "value": "returns",
+              "label": "Returns"
+            },
+            {
+              "value": "secure",
+              "label": "Secure payment"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            },
+            {
+              "value": "pack",
+              "label": "Pack"
+            },
+            {
+              "value": "steps",
+              "label": "Steps"
+            }
+          ],
+          "default": "tick"
+        },
+        {
+          "type": "range",
+          "id": "limit",
+          "label": "Most to show",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "default": 3
+        }
+      ]
+    },
+    {
+      "type": "packs",
+      "name": "Pack choice",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Cards use the product's own options and prices."
+        },
+        {
+          "type": "text",
+          "id": "legend",
+          "label": "Heading above cards",
+          "info": "Blank uses the option name"
+        },
+        {
+          "type": "text",
+          "id": "pack_option",
+          "label": "Option that holds packs",
+          "info": "The two pack choices below apply only to products with this option name.",
+          "default": "Pack"
+        },
+        {
+          "type": "range",
+          "id": "default_pack",
+          "label": "Preselected pack",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "best_pack",
+          "label": "Pack with the label",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 3,
+          "info": "0 hides the label"
+        },
+        {
+          "type": "text",
+          "id": "best_label",
+          "label": "Label",
+          "info": "Use Most popular only when your sales prove it.",
+          "default": "Best value"
+        },
+        {
+          "type": "text",
+          "id": "saving_text",
+          "label": "Saving text",
+          "info": "[amount] becomes the live saving",
+          "default": "Save [amount]"
+        },
+        {
+          "type": "text",
+          "id": "each_text",
+          "label": "Price per item text",
+          "info": "[price] becomes the live price",
+          "default": "[price] each"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Button text",
+          "info": "Blank uses the theme text"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_price",
+          "label": "Show price on the button",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_express",
+          "label": "Show express checkout",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "payment_icons",
+      "name": "Payment icons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shows the payment methods active in your store."
+        }
+      ]
+    },
+    {
+      "type": "trust",
+      "name": "Trust icons",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Only promise what your published policies say. Blank text hides an icon."
+        },
+        {
+          "type": "select",
+          "id": "icon_1",
+          "label": "Icon 1",
+          "options": [
+            {
+              "value": "tick",
+              "label": "Tick"
+            },
+            {
+              "value": "shipping",
+              "label": "Shipping"
+            },
+            {
+              "value": "returns",
+              "label": "Returns"
+            },
+            {
+              "value": "secure",
+              "label": "Secure payment"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            },
+            {
+              "value": "pack",
+              "label": "Pack"
+            },
+            {
+              "value": "steps",
+              "label": "Steps"
+            }
+          ],
+          "default": "secure"
+        },
+        {
+          "type": "text",
+          "id": "text_1",
+          "label": "Text 1",
+          "default": "Secure Shopify checkout"
+        },
+        {
+          "type": "select",
+          "id": "icon_2",
+          "label": "Icon 2",
+          "options": [
+            {
+              "value": "tick",
+              "label": "Tick"
+            },
+            {
+              "value": "shipping",
+              "label": "Shipping"
+            },
+            {
+              "value": "returns",
+              "label": "Returns"
+            },
+            {
+              "value": "secure",
+              "label": "Secure payment"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            },
+            {
+              "value": "pack",
+              "label": "Pack"
+            },
+            {
+              "value": "steps",
+              "label": "Steps"
+            }
+          ],
+          "default": "returns"
+        },
+        {
+          "type": "text",
+          "id": "text_2",
+          "label": "Text 2"
+        },
+        {
+          "type": "select",
+          "id": "icon_3",
+          "label": "Icon 3",
+          "options": [
+            {
+              "value": "tick",
+              "label": "Tick"
+            },
+            {
+              "value": "shipping",
+              "label": "Shipping"
+            },
+            {
+              "value": "returns",
+              "label": "Returns"
+            },
+            {
+              "value": "secure",
+              "label": "Secure payment"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            },
+            {
+              "value": "pack",
+              "label": "Pack"
+            },
+            {
+              "value": "steps",
+              "label": "Steps"
+            }
+          ],
+          "default": "shipping"
+        },
+        {
+          "type": "text",
+          "id": "text_3",
+          "label": "Text 3"
+        },
+        {
+          "type": "select",
+          "id": "icon_4",
+          "label": "Icon 4",
+          "options": [
+            {
+              "value": "tick",
+              "label": "Tick"
+            },
+            {
+              "value": "shipping",
+              "label": "Shipping"
+            },
+            {
+              "value": "returns",
+              "label": "Returns"
+            },
+            {
+              "value": "secure",
+              "label": "Secure payment"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            },
+            {
+              "value": "pack",
+              "label": "Pack"
+            },
+            {
+              "value": "steps",
+              "label": "Steps"
+            }
+          ],
+          "default": "support"
+        },
+        {
+          "type": "text",
+          "id": "text_4",
+          "label": "Text 4"
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "name": "Pairs well with",
+      "settings": [
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products",
+          "info": "Up to three show. The featured product and sold-out products are skipped.",
+          "limit": 6
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Pairs well with"
+        },
+        {
+          "type": "text",
+          "id": "button",
+          "label": "Button",
+          "default": "Add"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Fold-out row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Details"
+        },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "Content",
+          "options": [
+            {
+              "value": "custom",
+              "label": "My own text"
+            },
+            {
+              "value": "details",
+              "label": "Product details"
+            },
+            {
+              "value": "how_to",
+              "label": "How-to steps"
+            },
+            {
+              "value": "description",
+              "label": "Full description"
+            }
+          ],
+          "default": "custom"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "My own text",
+          "info": "Used only when Content is set to My own text. The row is hidden while empty."
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open at first",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Add your text here.</p>"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Link button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Text",
+          "default": "View product"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Blank goes to the product page"
+        }
+      ]
+    },
+    {
+      "type": "line",
+      "name": "Dividing line",
+      "settings": []
+    },
+    {
+      "type": "heading",
+      "name": "Wide: heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Why you will like it"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "reason",
+      "name": "Wide: reason card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1200 x 1000 px. The product photo shows until you choose one."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_number",
+          "label": "Show number",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Short line"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Reason"
+        },
+        {
+          "type": "textarea",
+          "id": "ticks",
+          "label": "Ticks",
+          "info": "One per line"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_button",
+          "label": "Show buy button",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "comparison",
+      "name": "Wide: comparison",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Why choose it"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "ours",
+          "label": "First column",
+          "default": "This product"
+        },
+        {
+          "type": "text",
+          "id": "theirs",
+          "label": "Second column",
+          "info": "Do not name a competitor.",
+          "default": "Typical product"
+        },
+        {
+          "type": "textarea",
+          "id": "rows",
+          "label": "Rows",
+          "info": "One row per line: Feature | This product | Typical product. Only facts you can prove.",
+          "default": "Feature | Yes | Varies"
+        },
+        {
+          "type": "checkbox",
+          "id": "ticks",
+          "label": "Show ticks",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "guarantee",
+      "name": "Wide: return promise",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shoppers see this only while your refund policy is published. Keep the text the same as the policy."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1200 x 900 px"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Our return promise"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Return terms"
+        },
+        {
+          "type": "text",
+          "id": "button",
+          "label": "Button",
+          "default": "Choose your pack"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Wide: video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "1080 x 1920 px. Real customers or disclosed paid creators only."
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Cover image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name or description"
+        },
+        {
+          "type": "text",
+          "id": "paid_label",
+          "label": "Paid creator note",
+          "info": "For paid creators, for example Paid partnership"
+        },
+        {
+          "type": "text",
+          "id": "captions",
+          "label": "Caption file link",
+          "info": "Link to a .vtt file"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Wide: customer review",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Add only genuine customer reviews."
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating given",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer name"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Customer photo"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Wide: question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Miloir featured product",
+      "blocks": [
+        {
+          "type": "title"
+        },
+        {
+          "type": "rating"
+        },
+        {
+          "type": "price"
+        },
+        {
+          "type": "highlights"
+        },
+        {
+          "type": "packs"
+        },
+        {
+          "type": "buy"
+        },
+        {
+          "type": "payment_icons"
+        },
+        {
+          "type": "trust"
+        },
+        {
+          "type": "pairs"
+        },
+        {
+          "type": "row",
+          "settings": {
+            "title": "Details",
+            "source": "details"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "title": "How to use",
+            "source": "how_to"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

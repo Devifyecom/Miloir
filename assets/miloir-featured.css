@@ -1,0 +1,20 @@
+/* Miloir featured product. Reuses the product page styles; only the differences live here. */
+.mlr-fp__label { margin-bottom: 8px; font-size: 14px; color: var(--mlr-muted); }
+.mlr-fp .mlr-buy__title a { color: inherit; text-decoration: none; }
+.mlr-fp .mlr-buy > .mlr__row + .mlr__row { margin-top: -10px; }
+.mlr-fp .mlr-buy > div:empty { display: none; }
+.mlr-fp__image img { display: block; width: 100%; height: auto; border-radius: var(--mlr-radius); }
+.mlr-fp__line { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--mlr-line); }
+.mlr-fp__wide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 48px; }
+.mlr-fp__group { display: grid; gap: 48px; }
+.mlr .mlr-fp__sub { margin-top: 10px; }
+.mlr-fp__narrow { width: 100%; max-width: 960px; margin-inline: auto; }
+.mlr-fp__wide .mlr-reasons__list { width: 100%; }
+@media (hover: hover) {
+  .mlr-fp .mlr-buy__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (min-width: 990px) {
+  .mlr-fp__wide { gap: 40px; margin-top: 80px; }
+  .mlr-fp__grid--flip { grid-template-columns: 37fr 57fr; }
+  .mlr-fp__grid--flip .mlr-pdp__gallery { order: 2; }
+}
