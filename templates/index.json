@@ -220,12 +220,130 @@
         "note": "You can unsubscribe at any time.",
         "background": "#151515"
       }
+    },
+    "featured": {
+      "type": "miloir-featured-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "label": "Featured product",
+            "title": "",
+            "link": true
+          }
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "saving_text": "Save [amount]"
+          }
+        },
+        "highlights": {
+          "type": "highlights",
+          "settings": {
+            "lines": "",
+            "icon": "tick",
+            "limit": 3
+          }
+        },
+        "packs": {
+          "type": "packs",
+          "settings": {
+            "legend": "",
+            "pack_option": "Pack",
+            "default_pack": 2,
+            "best_pack": 3,
+            "best_label": "Best value",
+            "saving_text": "Save [amount]",
+            "each_text": "[price] each"
+          }
+        },
+        "buy": {
+          "type": "buy",
+          "settings": {
+            "text": "",
+            "show_price": true,
+            "show_express": true
+          }
+        },
+        "payment": {
+          "type": "payment_icons",
+          "settings": {}
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "icon_1": "returns",
+            "text_1": "90-day returns on unopened items",
+            "icon_2": "secure",
+            "text_2": "Secure Shopify checkout"
+          }
+        },
+        "pairs": {
+          "type": "pairs",
+          "settings": {
+            "products": [
+              "peptide-caffeine-hydrogel-under-eye-patches",
+              "pdrn-pink-collagen-gel-toner-pads",
+              "papaya-vitamin-c-facial-cleanser"
+            ],
+            "heading": "Pairs well with",
+            "button": "Add"
+          }
+        },
+        "details": {
+          "type": "row",
+          "settings": {
+            "title": "Details",
+            "source": "details",
+            "open": false
+          }
+        },
+        "how": {
+          "type": "row",
+          "settings": {
+            "title": "How to use",
+            "source": "how_to",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "rating",
+        "price",
+        "highlights",
+        "packs",
+        "buy",
+        "payment",
+        "trust",
+        "pairs",
+        "details",
+        "how"
+      ],
+      "settings": {
+        "product": "curling-lash-mascara-panthenol",
+        "heading": "",
+        "photos_right": false,
+        "show_sticky": false,
+        "benefits_heading": "Why you will like it",
+        "how_heading": "How to use",
+        "background": "#FFFFFF",
+        "soft_color": "#F4EEDA",
+        "soft_color_2": "#ECF5E9",
+        "badge_color": "#E3F2E6"
+      }
     }
   },
   "order": [
     "hero",
     "trust",
     "bestsellers",
+    "featured",
     "promo",
     "reviews",
     "story",
